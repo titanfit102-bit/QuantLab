@@ -1,0 +1,107 @@
+{
+    "candles": 46032,
+    "dataset_id": "b348e35ac861437411e0206720cc4146cf1e6f0a9f7b719eeb09df85b2ecde61",
+    "end_exclusive_utc": "2026-10-01T00:00:00+00:00",
+    "gap_policy": "carry_previous_close_zero_volume_never_fill",
+    "missing_source_hours_utc": [
+        "2021-07-22T22:00:00+00:00",
+        "2021-07-22T23:00:00+00:00",
+        "2021-07-23T00:00:00+00:00",
+        "2021-07-23T01:00:00+00:00",
+        "2021-07-23T13:00:00+00:00",
+        "2023-05-07T20:00:00+00:00",
+        "2024-01-08T09:00:00+00:00",
+        "2024-01-08T10:00:00+00:00",
+        "2024-01-20T17:00:00+00:00",
+        "2024-01-20T18:00:00+00:00",
+        "2024-01-20T19:00:00+00:00",
+        "2024-01-20T20:00:00+00:00",
+        "2024-04-14T04:00:00+00:00",
+        "2024-04-14T05:00:00+00:00",
+        "2024-04-14T06:00:00+00:00",
+        "2024-04-14T07:00:00+00:00",
+        "2024-04-14T08:00:00+00:00",
+        "2025-01-25T15:00:00+00:00",
+        "2025-01-25T16:00:00+00:00",
+        "2025-01-25T17:00:00+00:00",
+        "2025-08-28T09:00:00+00:00",
+        "2025-11-01T16:00:00+00:00",
+        "2025-11-01T17:00:00+00:00",
+        "2025-11-01T18:00:00+00:00",
+        "2025-11-01T19:00:00+00:00",
+        "2025-11-01T20:00:00+00:00"
+    ],
+    "observed_candles": 46006,
+    "ohlcv_sha256": "9a9b903889a59471e52c44f2d83c105d77769e1b90f4a5a1ce33c73958eba517",
+    "pair": "BTC/EUR",
+    "purpose": "historical_research_only",
+    "schema_version": 1,
+    "sources": [
+        {
+            "end_exclusive_utc": "2026-04-01T00:00:00+00:00",
+            "kind": "multipart_zip_member",
+            "member": "XBTEUR_60.csv",
+            "member_sha256": "3133c50ca3beaf0bbb452cac5199a1de1bcaa0be75e1b38864c422311d9796c6",
+            "parts": [
+                {
+                    "etag": "\"ca80893857c56a8cd44df4ee3caa398d-250\"",
+                    "size": 2097152000,
+                    "url": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part00"
+                },
+                {
+                    "etag": "\"84d0ef1069baaf64411a32a43879d059-250\"",
+                    "size": 2097152000,
+                    "url": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part01"
+                },
+                {
+                    "etag": "\"1be9935a090cacbfe3a4c815fa3ab77c-250\"",
+                    "size": 2097152000,
+                    "url": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part02"
+                },
+                {
+                    "etag": "\"fee21d7ffc8850bda007640a0ea994c8-250\"",
+                    "size": 2097152000,
+                    "url": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part03"
+                },
+                {
+                    "etag": "\"8891beec53b287dc88d555c5ef9103f2-139\"",
+                    "size": 1157945626,
+                    "url": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part04"
+                }
+            ],
+            "start_utc": "2021-07-01T00:00:00+00:00"
+        },
+        {
+            "candles": 2184,
+            "dataset_id": "a2ebdf0a53c4697f10b13e0ab66be0a50aebdf44f7b35eca22ea3b0bfcdcb75f",
+            "end_exclusive_utc": "2026-07-01T00:00:00+00:00",
+            "ohlcv_sha256": "f133e8e3ec37a769482e46565d9f489527e460d3e57e125a7ebaee1165e976c0",
+            "pair": "BTC/EUR",
+            "quarter": "2026Q2",
+            "schema_version": 1,
+            "source_etag": "\"cb6886dab2da72014ab67a8d1b88ca4e-65\"",
+            "source_member": "XBTEUR_60.csv",
+            "source_member_sha256": "8af428d9af905fd19f75a93985df19fd1a4db7b4295a8928ca3b861a985cdf88",
+            "source_url": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_2026Q2.zip",
+            "start_utc": "2026-04-01T00:00:00+00:00",
+            "timeframe": "1h"
+        },
+        {
+            "candles": 2208,
+            "dataset_id": "3797937d89a53474bd28c6e7a570f49eab84129c6cccc200e1617760e9665fd3",
+            "end_exclusive_utc": "2026-10-01T00:00:00+00:00",
+            "ohlcv_sha256": "d8386d9279402eeb6104eec3eed5626595bf204fe222b3999a1f38dda515d9b9",
+            "pair": "BTC/EUR",
+            "quarter": "2026Q3",
+            "schema_version": 1,
+            "source_etag": "\"caa4a859d2f1c2b3740006d3dadf80ea-69\"",
+            "source_member": "XBTEUR_60.csv",
+            "source_member_sha256": "5083a1a266962f41f19f9f4a830753c9bc5a00764e79ecd489bfc037aee492e5",
+            "source_url": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_2026Q3.zip",
+            "start_utc": "2026-07-01T00:00:00+00:00",
+            "timeframe": "1h"
+        }
+    ],
+    "start_utc": "2021-07-01T00:00:00+00:00",
+    "timeframe": "1h"
+}

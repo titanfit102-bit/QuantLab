@@ -8,6 +8,8 @@ import re
 import subprocess
 import sys
 
+from scripts import autonomous_research
+
 LEDGER = Path("research/ledger.json")
 REPOSITORY = "https://github.com/titanfit102-bit/QuantLab"
 REPLAYS = {
@@ -69,46 +71,6 @@ def review(ledger):
     return evidence, reports
 
 
-def propose(reports):
-    validation = reports.get("QL-VALIDATION-001")
-    if validation is None:
-        return {
-            "proposal_id": "QL-RESOLVE-VALIDATION-001",
-            "state": "preregistration_required",
-            "hypothesis": "Chronological diagnostics can be reproduced on the pinned dataset.",
-            "experiment_to_review": "QL-VALIDATION-001",
-        }
-    comparisons = validation["paired_daily_bootstrap"]
-    benchmark = validation["fixed_rule_and_benchmark_test_returns"]
-    meets_retrospective_criteria = [
-        name for name, result in comparisons.items()
-        if result["p_holm"] <= 0.05 and result["mean_daily_excess"] > 0
-    ]
-    question = (
-        "Does a frozen point-in-time rule beat both cash and matched-exposure buy-and-hold "
-        "after registered costs on a chronologically later untouched Kraken dataset?"
-    )
-    return {
-        "proposal_id": "QL-CONFIRMATION-PROPOSAL-001",
-        "state": "awaiting_untouched_data",
-        "registration": "research/QL-CONFIRMATION-001.json",
-        "hypothesis": question,
-        "data_requirements": "An untouched period after all exploratory and retrospective data, with a pinned official source.",
-        "pre_registration_requirements": [
-            "Freeze one rule, its parameters and the evaluation window before results are available.",
-            "Predefine costs, minimum evidence and significance thresholds against both benchmarks.",
-            "Compare trading, benchmark and zero-forecast alternatives when testing a model.",
-        ],
-        "evidence": {
-            "retrospective_days": validation["nonoverlapping_test_days"],
-            "walk_forward_selected_return": validation["walk_forward_selected_return"],
-            "cash_return": benchmark["cash"],
-            "buy_hold_return": benchmark["buy_hold"],
-            "positive_holm_adjusted_comparisons": meets_retrospective_criteria,
-        },
-    }
-
-
 def cycle(workspace, replay=None):
     workspace.mkdir(parents=True, exist_ok=False)
     ledger = read(LEDGER)
@@ -143,7 +105,8 @@ def cycle(workspace, replay=None):
         "mode": "paper_research",
         "evidence": evidence,
         "current_execution": execution,
-        "next_proposal": propose(reports),
+        "next_proposal": autonomous_research.handoff(),
+        "autonomous_execution": autonomous_research.load_state()["experiments"],
         "paper_candidates": reports.get("QL-CONFIRMATION-001", {}).get("paper_candidates", []),
     }
     write(workspace / "agent-handoff.json", report)

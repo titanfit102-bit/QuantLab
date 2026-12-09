@@ -35,3 +35,36 @@ evidence in Git. Neither a proposal nor a replay can open virtual positions.
 The review and selected replays use deterministic local code with no external model API. The
 existing ChatGPT agent can read these public files when it has GitHub access. The repository has no
 automatic bidirectional connection to its conversation.
+
+## Phase 11 autonomous research and isolation
+
+Use the [public proposal inbox](research/proposals/README.md). Only validated proposals or the
+deterministic generator are eligible. The generator chooses between four rule families using
+validation-regime shortfalls and family coverage, then creates a bounded grid from the previous
+validation choice or a starting range. Duplicate family/parameter pairs are rejected by the
+persistent journal. The historical pool has nine non-overlapping quarterly test allocations.
+The training period ends on 2023-01-01. The validation period ends on 2024-01-01. All test windows
+are later, each is consumed at most once per experiment, and test results are excluded from
+parameter selection and proposal generation. Trading profits are exploratory even when the
+bootstrap is favorable, as the data is historical and may have been observed elsewhere.
+
+An attempt is committed before the engine runs. Completed and negative reports enter the
+[ledger](research/ledger.json) and retain the commit, run, registration hash, exact data hash,
+trade metrics and uncertainty. A later runner repairs a missing ledger link from a verified
+result or resumes an interrupted registration without changing its test window or parameters.
+The retry budget is two attempts. Technical failures are retained even if a retry succeeds.
+
+The optimizer runs each grid on train, advances the best three to validation and selects a
+single parameter set using the frozen excess-return and drawdown score. It then scores the
+allocated test window once. It uses next-hour open fills, spot-only simulation and 0.4% fees,
+5 bps half-spread and 5 bps slippage per side. Cash and a €100 Buy and Hold position within a
+€1,000 virtual wallet are evaluated on the same window and cost assumptions. A one-sided
+seven-day block bootstrap compares each selected rule to both benchmarks. Conservative
+Bonferroni adjustment uses all 18 potential comparisons across the fixed budget. Regime
+attribution is descriptive and uses only information before each UTC day begins.
+
+The [frozen 2027Q1 registration](research/QL-CONFIRMATION-001.json) is byte-pinned separately.
+It is never an optimizer input. The scheduled job checks the official asset only after the
+period closes, pins the published manifest, then evaluates the existing registered strategy
+and criteria. Result and registration hashes enter the same ledger format. Eligibility
+still requires the independent existing user-approval guard before a simulated opening.

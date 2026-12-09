@@ -6,7 +6,7 @@ command. Every routine container invocation specifies a non-trading subcommand.
 
 Do not commit credentials, private strategies, personal information or private results. Automated
 public exports must originate from registered public strategies and the credential-free public config.
-Workflow tokens are read-only with credential persistence disabled. Use digest-pinned images and
+Workflow checkout does not persist credentials. Default job permissions are read-only. Use digest-pinned images and
 SHA-pinned actions. Keep untrusted pull request code outside the baseline workflow's triggers.
 
 Use GitHub's private vulnerability reporting if enabled. Keep sensitive details out of public issues.
@@ -16,3 +16,9 @@ positions. The opening path requires a pinned confirmatory report with an explic
 strategy and a separate, unexpired user approval for that specific opening. The checked-in approvals
 map starts empty. Keep the SQLite ledger local and private. Workflow jobs test guards and arithmetic
 in temporary fixtures rather than execute paper opens or closes.
+
+The Phase 11 publication jobs limit their GitHub write token to the journal, registered plans
+and public evidence. Checkout does not persist credentials. The simulation processes are
+launched with the publication token removed. Agent input is bounded, validated JSON and cannot
+supply code, data URLs, dates outside policy, or capital. Confirmation uses a separately
+verified, byte-pinned registration and refuses artifacts incompatible with the ledger.

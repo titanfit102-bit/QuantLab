@@ -83,3 +83,12 @@ dispatch. It uses standard public runners, read-only permissions, bounded time a
 artifact retention. Scheduled execution follows GitHub availability and the repository's activity.
 
 Phase 10 findings are in [AUDIT.md](AUDIT.md).
+
+## Phase 11 research autonomy
+
+The combined [Kraken history](evidence/kraken-history-v1.json) covers 2021-07-01 through
+2026-09-30 UTC. It contains 46,006 observed hourly candles and 26 explicit zero-volume gaps.
+The research engine uses this pinned history and isolates the frozen 2027Q1 sample.
+The [bounded research workflow](https://github.com/titanfit102-bit/QuantLab/actions/workflows/autonomous-research.yml)
+registers attempts and keeps research evidence in Git. Agent proposals follow the
+[public JSON contract](research/proposals/README.md).

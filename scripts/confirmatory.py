@@ -45,13 +45,13 @@ def decision(plan, outcomes, comparisons):
     }
 
 
-def execute(plan, workspace):
+def execute(plan, workspace, cached_source=None):
     status = ready(plan, datetime.now(timezone.utc).date())
     require(status["state"] == "ready", "The future holdout archive has not been registered")
     source_hash = kraken_archive.sha256(Path(plan["strategy_file"]).read_bytes())
     require(source_hash == plan["strategy_sha256"], "Frozen strategy changed after registration")
     registration = {**plan, "strategies": {plan["strategy"]: plan["hypothesis"]}}
-    dataset, source = research_suite.prepare(registration, workspace)
+    dataset, source = research_suite.prepare(registration, workspace, cached_source=cached_source)
     require(dataset["quarter"] == plan["quarter"], "Wrong holdout quarter")
     end = evaluation.timestamp(plan["end_date_exclusive_utc"])
     start = evaluation.timestamp(plan["start_date_utc"])

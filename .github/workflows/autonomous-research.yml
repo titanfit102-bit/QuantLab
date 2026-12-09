@@ -1,0 +1,78 @@
+name: QuantLab bounded autonomous research
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/autonomous-research.yml'
+      - 'scripts/autonomous_research.py'
+      - 'scripts/quant_research.py'
+      - 'scripts/kraken_history.py'
+      - 'scripts/confirmation_release.py'
+      - 'tests/test_autonomy.py'
+  schedule:
+    - cron: '26 6 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quantlab-durable-research-main
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+  research:
+    needs: verify
+    if: github.event.repository.private == false
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: main
+      - name: Register, execute and publish bounded research
+        env:
+          QUANTLAB_PUBLISH_TOKEN: ${{ github.token }}
+          QUANTLAB_EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          # Provenance belongs to this checkout even if main advanced before the job started.
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          confirmation="$(env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.confirmation_release register --workspace "$RUNNER_TEMP/ql-confirmation")"
+          if [[ "$confirmation" == ready ]]; then
+            bash scripts/publish_research_state.sh "Record frozen confirmation attempt $GITHUB_RUN_ID"
+            status=0
+            env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.confirmation_release execute --workspace "$RUNNER_TEMP/ql-confirmation" || status=$?
+            bash scripts/publish_research_state.sh "Record frozen confirmation outcome $GITHUB_RUN_ID"
+            exit "$status"
+          fi
+          echo "Frozen confirmation: $confirmation"
+          cycles=1
+          if [[ "$QUANTLAB_EVENT" == push && ! -f research/autonomy/state.json ]]; then
+            cycles=3
+          fi
+          for (( i=0; i<cycles; i++ )); do
+            registration="$(env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.autonomous_research register)"
+            if [[ "$registration" == null ]]; then
+              echo "The registered historical test budget is exhausted"
+              break
+            fi
+            experiment="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["experiment_id"])' <<< "$registration")"
+            bash scripts/publish_research_state.sh "Register $experiment attempt $GITHUB_RUN_ID"
+            status=0
+            env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.autonomous_research execute --data "$RUNNER_TEMP/ql-history" || status=$?
+            bash scripts/publish_research_state.sh "Record $experiment outcome $GITHUB_RUN_ID"
+            if [[ "$status" != 0 ]]; then
+              exit "$status"
+            fi
+          done
+          env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.autonomous_research review

@@ -4,24 +4,34 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: quantlab-confirmation
+  group: quantlab-durable-research-main
   cancel-in-progress: false
 jobs:
   confirm:
     if: github.event.repository.private == false
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          ref: main
       - run: python3 -m unittest discover -s tests -v
       - name: Evaluate the frozen holdout when registered
-        run: python3 -m scripts.confirmatory --workspace "$RUNNER_TEMP/quantlab-confirmation"
-      - name: Retain confirmation evidence
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: quantlab-confirmatory-evidence
-          path: ${{ runner.temp }}/quantlab-confirmation/verified-confirmation.json
-          if-no-files-found: error
-          retention-days: 7
+        env:
+          QUANTLAB_PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          readiness="$(env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.confirmation_release register --workspace "$RUNNER_TEMP/quantlab-confirmation")"
+          echo "Frozen confirmation: $readiness"
+          if [[ "$readiness" != ready ]]; then
+            exit 0
+          fi
+          bash scripts/publish_research_state.sh "Record frozen confirmation attempt $GITHUB_RUN_ID"
+          status=0
+          env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.confirmation_release execute --workspace "$RUNNER_TEMP/quantlab-confirmation" || status=$?
+          bash scripts/publish_research_state.sh "Record frozen confirmation outcome $GITHUB_RUN_ID"
+          exit "$status"

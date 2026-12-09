@@ -16,3 +16,12 @@ checks the public quote endpoint. It never schedules a Docker research replay. T
 workflows run on relevant pushes and manual dispatch, with 5–18 minute job limits.
 All retained artifacts expire after seven days. Scheduled runs may be delayed or disabled by
 GitHub after inactivity. This repository provides no continuous availability guarantee.
+
+Phase 11 schedules at most one research or confirmation attempt per week, Tuesdays at 06:26 UTC.
+The first verification push can run three cycles once to demonstrate the engine. A four-minute
+read-only check precedes the 12-minute bounded publication job. Completed historical experiments
+are capped at the nine allocated test windows and interrupted or failed attempts can be retried
+at most once. Built datasets stay in runner scratch, transferred via bounded range requests.
+Reports persist in Git rather than a paid database. Discovery checks the frozen quarter only
+after its period ends. A single shared concurrency group protects research and confirmation
+from overlapping writes. Git pushes use fast-forward publication and fail on conflicts.

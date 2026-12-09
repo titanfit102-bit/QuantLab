@@ -12,3 +12,4 @@
 | 08. Dashboard | Built from verified public evidence and tested at desktop and mobile viewport sizes. | Private controlled ledger display stays local. |
 | 09. Operations | Bounded weekly health workflow configured and verified on a push. | First actual scheduled run is pending. |
 | 10. Audit | [Audit findings and evidence](AUDIT.md) are recorded. | Open risks listed in the audit remain active. |
+| 11. Research autonomy | Combined 5¼-year Kraken history, bounded mathematical optimization, structured agent inbox and a durable research journal. | Verify remote recovery and the scheduled calendar path. The frozen 2027Q1 result depends on official publication. |

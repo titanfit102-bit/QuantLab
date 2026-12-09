@@ -82,7 +82,7 @@ def verify(results, experiment, dataset):
     }
 
 
-def prepare(experiment, workspace):
+def prepare(experiment, workspace, cached_source=None):
     expected_data = load(Path(experiment["dataset_manifest"]))
     config = load(CONFIG)
     require(config["dry_run"] is True and config["trading_mode"] == "spot"
@@ -93,8 +93,10 @@ def prepare(experiment, workspace):
             and not config.get("telegram", {}).get("enabled")
             and config["fee"] == experiment["fee_per_side"], "Invalid research config")
     workspace.mkdir(parents=True, exist_ok=True)
-    data = kraken_archive.build(expected_data["quarter"], workspace / "data")
+    data = cached_source or kraken_archive.build(expected_data["quarter"], workspace / "data")
     require(load(data / "manifest.json") == expected_data, "Dataset version differs from registration")
+    require(kraken_archive.sha256((data / kraken_archive.CANDLES_FILE).read_bytes())
+            == expected_data["ohlcv_sha256"], "Historical candles differ from the pinned manifest")
     return expected_data, data
 
 

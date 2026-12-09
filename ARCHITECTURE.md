@@ -21,8 +21,7 @@ checks all inference dates, prediction coverage and the number of completed trai
 
 Verified public summaries live under `evidence/`. The agent handoff hashes the registrations and
 reports, records technical outcomes and produces one proposal. The standalone HTML dashboard
-builds from the same public evidence. The standard GitHub runner uses read-only permissions and
-only schedules the bounded weekly health job. Backtests run on relevant pushes or manual dispatch.
+builds from the same public evidence. The standard GitHub runner schedules bounded health and research jobs. The health job uses read-only permissions. Backtests run on relevant pushes or manual dispatch.
 
 ## Simulation
 
@@ -30,3 +29,17 @@ Local SQLite stores approved virtual fills and their original public bid/ask res
 dashboard consumes candidate and approval counts from the public registry. It does not open or
 read the local ledger. Backtests, forecast models and the agent exchange are isolated from the
 position-opening command. The only exchange requests are public market-data calls.
+
+## Phase 11 historical research
+
+The combined research dataset uses bounded range reads of the officially byte-split full ZIP
+and two single-file quarter releases. The extractor reads one market member, pins its SHA-256
+and all part ETags, verifies source order and prices, then stitches three contiguous segments.
+Missing archive rows are explicitly listed in the manifest and represented with zero-volume
+carry-forward rows. The simulator suppresses fills on missing bars and immediately after them.
+
+The autonomous journal stores public registries, bounded attempt state and result hashes in Git.
+The workflow first tests the repository with a read-only token. Its publication job can create
+fast-forward commits for the journal, public evidence and ledger. Scheduled and manual
+confirmation share the same concurrency group. The research Python subprocesses do not receive
+the publication token. The existing independent workflows remain read-only.
