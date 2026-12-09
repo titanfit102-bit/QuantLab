@@ -48,4 +48,4 @@ jobs:
           docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/workspace" -w /workspace --entrypoint python "$IMAGE" scripts/fetch_kraken.py
       - name: Run public baseline backtest
         run: |
-          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/workspace" -w /workspace "$IMAGE" backtesting --config user_data/config.json --strategy PublicBaseline --timerange 20261120-20261207 --fee 0.004 --cache none --export none
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/workspace" -w /workspace "$IMAGE" backtesting --config user_data/config.json --strategy PublicBaseline --timerange 20261120-20261207 --fee 0.004 --cache none --export none
