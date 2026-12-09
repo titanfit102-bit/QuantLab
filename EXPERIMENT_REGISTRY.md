@@ -53,3 +53,14 @@ these scenario assumptions. The bootstrap inference is exploratory and limited b
 
 - [Run 48410735132](https://github.com/titanfit102-bit/QuantLab/actions/runs/48410735132) failed
   before the checks because the Python diagnostic's mount path shadowed Freqtrade's package.
+
+## QL-FREQAI-001
+
+[Preregistration](research/QL-FREQAI-001.json). Five CPU-only regressors forecast the
+three-hour return using seven point-in-time price and volume features. FreqAI generates labels
+from data truncated at each training cutoff, so the final three training rows have no forward
+label. Four chronological 14-day prediction windows follow 28-day rolling training windows.
+The runner checks each forecast timestamp, valid prediction coverage, completed training windows
+and the exported virtual trade fees. Comparison with natively simple rules uses the same market,
+clipped input, evaluation period and fee. This is retrospective work without an execution stress
+overlay or an untouched holdout. Models have no promotion rights.

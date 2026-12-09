@@ -1,0 +1,20 @@
+{
+  "experiment_id": "QL-FREQAI-001",
+  "classification": "retrospective",
+  "classical_registration": "research/QL-EXPLORATORY-001.json",
+  "start_date_utc": "2026-08-01",
+  "end_date_exclusive_utc": "2026-09-26",
+  "training_days": 28,
+  "prediction_days": 14,
+  "label_horizon_candles": 3,
+  "entry_forecast_threshold": 0.008,
+  "exit_forecast_threshold": 0.0,
+  "models": {
+    "QuantLabRidge": {"alpha": 1.0},
+    "QuantLabRandomForest": {"n_estimators": 48, "max_depth": 4, "min_samples_leaf": 15, "random_state": 521, "n_jobs": 1},
+    "QuantLabGradientBoosting": {"n_estimators": 48, "max_depth": 2, "min_samples_leaf": 15, "random_state": 521},
+    "LightGBMRegressor": {"n_estimators": 48, "max_depth": 3, "num_leaves": 7, "min_child_samples": 15, "random_state": 521, "n_jobs": 1, "verbosity": -1},
+    "XGBoostRegressor": {"n_estimators": 48, "max_depth": 3, "min_child_weight": 15, "learning_rate": 0.1, "random_state": 521, "n_jobs": 1}
+  },
+  "criteria": "Each model must train four chronological windows and produce verified predictions and trades or verified zero trades. Compare model and classical rules using identical data, evaluation dates, fee, wallet, and stake. Scores are retrospective. No candidate promotion."
+}
