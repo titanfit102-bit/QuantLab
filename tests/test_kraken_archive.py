@@ -1,4 +1,5 @@
 import json
+import stat
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -60,6 +61,7 @@ class KrakenArchiveTests(unittest.TestCase):
             version = engine.persist(output, manifest, candles)
             record = json.loads((version / "manifest.json").read_bytes())
             self.assertEqual(record["dataset_id"], version.name)
+            self.assertTrue(version.stat().st_mode & stat.S_IXOTH)
             self.assertEqual(engine.persist(output, manifest, candles), version)
             (version / engine.CANDLES_FILE).write_bytes(b"corrupt")
             with self.assertRaises(ValueError):

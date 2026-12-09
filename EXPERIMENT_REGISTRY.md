@@ -30,3 +30,7 @@ public moving-average strategy and export a result with an auditable fee and dat
 the published [Kraken 2026Q3 version](evidence/kraken-2026Q3.json). This engineering experiment
 compares implementation behavior over one exploratory window. Scientific qualification and
 automatic promotion are outside its scope.
+
+- [Run 48409907493](https://github.com/titanfit102-bit/QuantLab/actions/runs/48409907493) resolved
+  all nine strategies but could not read candles through the container mount. The locally staged
+  dataset directory had owner-only traversal permissions. No results were accepted.

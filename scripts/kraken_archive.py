@@ -157,6 +157,7 @@ def persist(root, manifest, candles):
             stage = Path(temporary)
             (stage / CANDLES_FILE).write_bytes(candles)
             (stage / "manifest.json").write_bytes(record)
+            stage.chmod(0o755)
             try:
                 stage.rename(target)
             except OSError:
