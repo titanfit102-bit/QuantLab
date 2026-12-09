@@ -40,3 +40,13 @@ automatic promotion are outside its scope.
   The best raw exploratory result was EmaTrend, +€6.2578668 across 11 trades. This fee-only
   result was observed on the exploratory window. The [export bundle](https://github.com/titanfit102-bit/QuantLab/actions/runs/48410116910/artifacts/16337635994)
   expires on 2026-12-16.
+
+## QL-VALIDATION-001
+
+[Preregistration](research/QL-VALIDATION-001.json). Three walk-forward folds hold time order with
+28 training days, 14 validation days and 14 test days each. Test blocks are mutually disjoint. The
+Q3 sample has already been explored, so these labels describe chronology inside a retrospective
+diagnostic. They do not designate untouched confirmation data. The test revalues Freqtrade fills
+under registered adverse execution scenarios, so changes in spread or slippage do not re-trigger
+the original entries, stop-losses or exits. Order-book observations would be needed to calibrate
+these scenario assumptions. The bootstrap inference is exploratory and limited by the short sample.

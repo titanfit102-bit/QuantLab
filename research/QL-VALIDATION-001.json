@@ -1,0 +1,21 @@
+{
+  "experiment_id": "QL-VALIDATION-001",
+  "classification": "retrospective",
+  "exploratory_registration": "research/QL-EXPLORATORY-001.json",
+  "first_training_date_utc": "2026-07-04",
+  "train_days": 28,
+  "validation_days": 14,
+  "test_days": 14,
+  "folds": 3,
+  "spread_bps_round_trip": 10,
+  "slippage_bps_per_side": [0, 5, 20],
+  "selection_slippage_bps_per_side": 5,
+  "bootstrap_block_days": 7,
+  "bootstrap_repetitions": 2000,
+  "bootstrap_seed": 521,
+  "selection_rule": "Choose the strategy with the highest validation net return among the top three by training return. Apply the registered base cost scenario. Break ties by name.",
+  "cash_benchmark": "€1000 idle, zero yield.",
+  "buy_and_hold_benchmark": "€100 BTC market exposure per fold plus €900 cash, with the same simulated costs.",
+  "multiple_testing": "One-sided circular moving-block bootstrap of paired daily return differences for each fixed strategy versus cash and matched-exposure buy-and-hold. Apply Holm across all 18 comparisons.",
+  "eligibility": "Exploratory 2026Q3 has already been evaluated. These results can diagnose model instability and cost sensitivity. No strategy is eligible for paper trading through this retrospective sample."
+}

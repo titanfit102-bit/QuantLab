@@ -1,0 +1,37 @@
+name: QuantLab scientific diagnostics
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/validation.yml'
+      - 'scripts/scientific_validation.py'
+      - 'scripts/check_lookahead.py'
+      - 'tests/test_scientific_validation.py'
+      - 'research/QL-VALIDATION-001.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quantlab-scientific-validation
+  cancel-in-progress: true
+jobs:
+  retrospective:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - name: Run preregistered retrospective diagnostics
+        run: |
+          python3 -m scripts.scientific_validation research/QL-VALIDATION-001.json \
+            --workspace "$RUNNER_TEMP/quantlab-validation"
+      - name: Retain verified diagnostic evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: quantlab-retrospective-evidence
+          path: ${{ runner.temp }}/quantlab-validation/verified-validation.json
+          if-no-files-found: error
+          retention-days: 7

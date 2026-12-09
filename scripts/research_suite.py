@@ -19,12 +19,17 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def verify(results, experiment, dataset):
+def read_export(results):
     archives = list(results.glob("backtest-result-*.zip"))
     require(len(archives) == 1, "Expected one new Freqtrade ZIP")
     archive, = archives
     with ZipFile(archive) as result:
         summaries = json.loads(result.read(archive.stem + ".json"))["strategy"]
+    return archive, summaries
+
+
+def verify(results, experiment, dataset):
+    archive, summaries = read_export(results)
     require(summaries.keys() == experiment["strategies"].keys(), "Unexpected strategy set")
 
     def utc(date):
@@ -75,8 +80,7 @@ def verify(results, experiment, dataset):
     }
 
 
-def run(registration, workspace):
-    experiment = load(registration)
+def prepare(experiment, workspace):
     expected_data = load(Path(experiment["dataset_manifest"]))
     config = load(CONFIG)
     require(config["dry_run"] is True and config["trading_mode"] == "spot"
@@ -89,8 +93,11 @@ def run(registration, workspace):
     workspace.mkdir(parents=True, exist_ok=True)
     data = kraken_archive.build(expected_data["quarter"], workspace / "data")
     require(load(data / "manifest.json") == expected_data, "Dataset version differs from registration")
-    results = workspace / "results"
-    results.mkdir()
+    return expected_data, data
+
+
+def run_window(experiment, dataset, data, results, log=None):
+    results.mkdir(parents=True)
     results.chmod(0o777)
     start = experiment["start_date_utc"].replace("-", "")
     end = experiment["end_date_exclusive_utc"].replace("-", "")
@@ -108,11 +115,20 @@ def run(registration, workspace):
         ],
         check=True,
         timeout=360,
+        stdout=log,
+        stderr=subprocess.STDOUT if log is not None else None,
     )
-    report = verify(results, experiment, expected_data)
+    report = verify(results, experiment, dataset)
     text = json.dumps(report, indent=2, allow_nan=False) + "\n"
     (results / "verified-research.json").write_text(text)
-    print(text, end="")
+    return report
+
+
+def run(registration, workspace):
+    experiment = load(registration)
+    expected_data, data = prepare(experiment, workspace)
+    report = run_window(experiment, expected_data, data, workspace / "results")
+    print(json.dumps(report, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
