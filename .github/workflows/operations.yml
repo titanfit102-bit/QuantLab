@@ -32,6 +32,7 @@ jobs:
         run: |
           python3 -m scripts.build_dashboard --output "$RUNNER_TEMP/quantlab-public/index.html"
           python3 -m scripts.research_loop --workspace "$RUNNER_TEMP/quantlab-agent"
+          python3 -m scripts.confirmatory
       - name: Verify the public Kraken quote path
         run: |
           python3 - <<'PY'

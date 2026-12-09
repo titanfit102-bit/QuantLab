@@ -1,0 +1,31 @@
+{
+  "experiment_id": "QL-CONFIRMATION-001",
+  "classification": "confirmatory",
+  "hypothesis": "Frozen EmaTrend beats both cash and matched-exposure Buy and Hold after costs on untouched 2027Q1 data.",
+  "strategy": "EmaTrend",
+  "strategy_file": "user_data/strategies/ResearchBaselines.py",
+  "strategy_sha256": "4ce859943ff65cb7b85c277b875b0ee51905051d8f75631fa7f144714dc4df36",
+  "dataset_manifest": "evidence/kraken-2027Q1.json",
+  "quarter": "2027Q1",
+  "start_date_utc": "2027-01-04",
+  "end_date_exclusive_utc": "2027-04-01",
+  "pair": "BTC/EUR",
+  "fee_per_side": 0.004,
+  "wallet_eur": 1000,
+  "stake_eur": 100,
+  "spread_bps_round_trip": 10,
+  "slippage_bps_per_side": [
+    5,
+    20
+  ],
+  "selection_slippage_bps_per_side": 5,
+  "bootstrap_block_days": 7,
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 521,
+  "qualification": {
+    "minimum_closed_trades": 20,
+    "max_drawdown": 0.05,
+    "holm_alpha": 0.05
+  },
+  "method_note": "Rank is frozen. All rule selection used previously known data only. Fill costs are registered scenarios, not observed historical spreads. No opening runs from a positive result."
+}

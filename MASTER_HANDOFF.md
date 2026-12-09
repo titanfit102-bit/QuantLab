@@ -1,14 +1,18 @@
 # QuantLab handoff
 
 The canonical repository is [titanfit102-bit/QuantLab](https://github.com/titanfit102-bit/QuantLab).
-Start with [CURRENT_STATE.md](CURRENT_STATE.md), [AGENTS.md](AGENTS.md) and
-[EXPERIMENT_REGISTRY.md](EXPERIMENT_REGISTRY.md). [ROADMAP.md](ROADMAP.md) lists the evidence required
-to advance each phase.
+Start with [CURRENT_STATE.md](CURRENT_STATE.md), [AGENTS.md](AGENTS.md),
+[EXPERIMENT_REGISTRY.md](EXPERIMENT_REGISTRY.md) and [AUDIT.md](AUDIT.md).
+The [ROADMAP.md](ROADMAP.md) records accepted scope and open items.
 
-Run the baseline manually in GitHub Actions while Kraken can still provide the registered window, or
-inspect the recorded run and evidence. The fixed baseline is a historical engineering check. Keep its
-time range, strategy and cost assumptions stable. Register a new experiment to change any of them.
+Published evidence covers the first Kraken baseline, two dataset quarters, nine fixed classical
+strategies, bias and cost diagnostics, and five FreqAI CPU models. The public dashboard and agent
+handoff are downloadable from [health runs](https://github.com/titanfit102-bit/QuantLab/actions/workflows/operations.yml).
+Use local unit tests before publishing changes. Match each report to its specific workflow, commit,
+registration hash and dataset version.
 
-The existing ChatGPT QuantLab Research Agent can exchange public experiment proposals and verified
-results through the fields in [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md). Integration is pending.
-Cloudflare experiment 001 is outside the QuantLab repository and execution boundary.
+The next untouched sample is the frozen [2027Q1 EmaTrend experiment](research/QL-CONFIRMATION-001.json).
+The official archive manifest must be registered before running the confirmation. The weekly health
+workflow reports readiness. The public ChatGPT QuantLab Research Agent can consume the handoff
+format in [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md). Paper positions require separate explicit
+approval even if a candidate passes. Cloudflare experiment 001 is outside this repository.

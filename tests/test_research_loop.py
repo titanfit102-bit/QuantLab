@@ -14,7 +14,8 @@ class ResearchLoopTests(unittest.TestCase):
             self.assertEqual(report, json.loads((output / "agent-handoff.json").read_text()))
             self.assertEqual(report["paper_candidates"], [])
             evidence = report["evidence"]["QL-VALIDATION-001"]
-            self.assertIn("48411085882", evidence["run_url"])
+            registered = research_loop.read(Path("evidence/QL-VALIDATION-001.json"))
+            self.assertTrue(evidence["run_url"].endswith(str(registered["workflow_run"])))
             self.assertEqual(len(evidence["report_sha256"]), 64)
             self.assertEqual(report["next_proposal"]["state"], "awaiting_untouched_data")
 

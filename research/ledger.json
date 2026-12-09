@@ -30,6 +30,11 @@
         48411400838,
         48411715665
       ]
+    },
+    "QL-CONFIRMATION-001": {
+      "registration": "research/QL-CONFIRMATION-001.json",
+      "result": null,
+      "failed_workflow_runs": []
     }
   }
 }

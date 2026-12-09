@@ -215,5 +215,6 @@
       "export_sha256": "a9bbfcf6c7f5a0a3899c7e2ef5fcd4d0d7096f93ae9b43eba512f618f1055cd1"
     }
   },
-  "paper_candidates": []
+  "paper_candidates": [],
+  "registration_sha256": "fde3324a5fc2d3b4e9c9f0d51edd420f3054f9bdd2d8c7170f9b41c558b38e73"
 }

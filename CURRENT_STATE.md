@@ -40,12 +40,13 @@ fee per side. The run did not model explicit spread or slippage and provides no 
 
 ## Phase 04 retrospective diagnostics verified
 
-[Actions run 48411085882](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411085882)
+[Actions run 48413049419](https://github.com/titanfit102-bit/QuantLab/actions/runs/48413049419)
 ran nine strategy prefix checks, seven chronological windows and three walk-forward folds
 covering 42 disjoint test days. The selected rules returned −0.4829%. Matched-exposure buy-and-hold
-returned +3.0209% and cash 0%. No comparison passed Holm-adjusted significance. The Q3 results
+returned +2.9916% and cash 0%. No comparison passed Holm-adjusted significance. The Q3 results
 are retrospective. An untouched confirmatory sample and empirically calibrated execution model
-remain pending. See the [durable evidence](evidence/QL-VALIDATION-001.json).
+remain pending. A [frozen confirmatory experiment](research/QL-CONFIRMATION-001.json)
+awaits the 2027Q1 Kraken archive. See the [durable evidence](evidence/QL-VALIDATION-001.json).
 
 ## Phase 05 verified for retrospective research
 
@@ -81,4 +82,4 @@ The health workflow is configured to run weekly as well as on relevant pushes an
 dispatch. It uses standard public runners, read-only permissions, bounded time and seven-day
 artifact retention. Scheduled execution follows GitHub availability and the repository's activity.
 
-Phase 10 audit is pending.
+Phase 10 findings are in [AUDIT.md](AUDIT.md).

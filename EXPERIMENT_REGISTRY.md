@@ -59,10 +59,15 @@ these scenario assumptions. The bootstrap inference is exploratory and limited b
   included the 00:00 candle at the nominal exclusive end. The runner now explicitly passes the
   last eligible hourly candle.
 - [Run 48411085882](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411085882) passed.
-  The [durable result](evidence/QL-VALIDATION-001.json) records 42 test days, −0.4829% for the
-  selected walk-forward portfolio, +3.0209% for matched-exposure buy-and-hold, zero for cash,
-  and no adjusted significance. The [full archive](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411085882/artifacts/16338640845)
+  The initial calculation recorded 42 test days, −0.4829% for the selected walk-forward
+  portfolio, +3.0209% for matched-exposure buy-and-hold, zero for cash, and no adjusted
+  significance. The [original archive](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411085882/artifacts/16338640845)
   includes all execution-cost scenarios and expires on 2026-12-16.
+
+- [Run 48413049419](https://github.com/titanfit102-bit/QuantLab/actions/runs/48413049419) passed
+  after aligning Buy and Hold with Freqtrade's forced exit at the final candle open. The
+  corrected buy-and-hold result was +2.9916%. The selected walk-forward return and inference
+  conclusion were unchanged. [Durable corrected report](evidence/QL-VALIDATION-001.json). [Current full artifact](https://github.com/titanfit102-bit/QuantLab/actions/runs/48413049419/artifacts/16336949650).
 
 ## QL-FREQAI-001
 
@@ -90,3 +95,12 @@ overlay or an untouched holdout. Models have no promotion rights.
   [Durable metrics](evidence/QL-FREQAI-001.json) include forecast coverage and matched strategy
   results. The [artifact](https://github.com/titanfit102-bit/QuantLab/actions/runs/48412015490/artifacts/16339075708)
   expires on 2026-12-16.
+
+## QL-CONFIRMATION-001
+
+[Frozen registration](research/QL-CONFIRMATION-001.json). This forward-registered confirmation
+holds parameters fixed and requires data from 2027-01-04 to 2027-04-01 UTC. The start allows
+72 hours of archive data for indicator warmup. The input quarter is unpublished on 2026-12-09.
+This experiment requires at least 20 closed trades, a 5% drawdown limit and evidence against
+both cash and matched-exposure buy-and-hold after the registered cost stresses. Qualification
+alone authorizes no paper opening.

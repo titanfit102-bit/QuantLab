@@ -1,16 +1,32 @@
 # Architecture
 
-The baseline job obtains public Kraken OHLC through a standard-library Python downloader. It
-validates complete hourly coverage and writes Freqtrade OHLCV JSON. A digest-pinned Freqtrade
-container receives the configuration, baseline strategy and dataset as read-only inputs. A separate
-directory receives the result ZIP. The host verifies the export and records a dataset manifest and
-small public evidence bundle.
+## Inputs and provenance
 
-Files under `user_data/data/`, model caches and runtime results are excluded from Git. Current data
-acquisition for the original baseline uses a limited rolling API. The historical data engine reads
-bounded ranges from official quarterly ZIP files, with version consistency checked against a
-strong ETag. ZIP integrity and hourly coverage are checked before hashing the source member and
-canonical Freqtrade JSON. It publishes only a completed local version directory via atomic rename.
-Interrupted imports can be rerun safely. Download retries are bounded, and incomplete staging does
-not become a published dataset. The repository has no scheduler, persistent execution
-service, private broker connection, AI training loop or paper ledger at this stage.
+The original baseline obtains a fixed real BTC/EUR dataset from Kraken's rolling OHLC endpoint.
+The historical data engine reads bounded ranges from official quarterly ZIP files. It checks a
+strong ETag, ZIP integrity and hourly coverage before hashing both the source CSV member and the
+normalized Freqtrade JSON. It publishes only a completed local version directory via atomic rename.
+Interrupted imports can be rerun safely. Missing or invalid data fails closed.
+
+## Research
+
+Read-only market data, configuration and registered rules feed digest-pinned Freqtrade backtests.
+The writable result directory receives the trade and statistics export. The host checks exact
+coverage, wallet, stake, market, fees and reconciliation with exported trades. The scientific
+diagnostic checks prefix invariance, chronological windows, comparable benchmarks and cost
+scenarios. A separate digest-pinned CPU FreqAI image runs fresh model training. The verifier
+checks all inference dates, prediction coverage and the number of completed training windows.
+
+## Publication and scheduling
+
+Verified public summaries live under `evidence/`. The agent handoff hashes the registrations and
+reports, records technical outcomes and produces one proposal. The standalone HTML dashboard
+builds from the same public evidence. The standard GitHub runner uses read-only permissions and
+only schedules the bounded weekly health job. Backtests run on relevant pushes or manual dispatch.
+
+## Simulation
+
+Local SQLite stores approved virtual fills and their original public bid/ask responses. The public
+dashboard consumes candidate and approval counts from the public registry. It does not open or
+read the local ledger. Backtests, forecast models and the agent exchange are isolated from the
+position-opening command. The only exchange requests are public market-data calls.

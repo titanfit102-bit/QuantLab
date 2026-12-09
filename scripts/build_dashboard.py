@@ -17,6 +17,7 @@ def build(output):
         "validation": results["QL-VALIDATION-001"],
         "ai": results["QL-FREQAI-001"],
         "datasets": datasets,
+        "candidates": results.get("QL-CONFIRMATION-001", {}).get("paper_candidates", []),
         "approvals": len(research_loop.read(Path("research/paper_approvals.json"))["approvals"]),
     }
     snapshot = json.dumps(payload, allow_nan=False).replace("<", "\\u003c")

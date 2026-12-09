@@ -55,6 +55,8 @@ def review(ledger):
                     or type(run_id) is not int or run_id < 1
                     or not re.fullmatch(r"[a-f0-9]{40}", commit)):
                 raise ValueError(f"{experiment_id}: invalid run provenance")
+            if registration and report["registration_sha256"] != item["registration_sha256"]:
+                raise ValueError(f"{experiment_id}: report and registration hashes disagree")
             item.update(
                 state="verified_report",
                 report_path=entry["result"],
@@ -82,14 +84,14 @@ def propose(reports):
         name for name, result in comparisons.items()
         if result["p_holm"] <= 0.05 and result["mean_daily_excess"] > 0
     ]
-    state = "awaiting_untouched_data"
     question = (
         "Does a frozen point-in-time rule beat both cash and matched-exposure buy-and-hold "
         "after registered costs on a chronologically later untouched Kraken dataset?"
     )
     return {
         "proposal_id": "QL-CONFIRMATION-PROPOSAL-001",
-        "state": state,
+        "state": "awaiting_untouched_data",
+        "registration": "research/QL-CONFIRMATION-001.json",
         "hypothesis": question,
         "data_requirements": "An untouched period after all exploratory and retrospective data, with a pinned official source.",
         "pre_registration_requirements": [
@@ -142,7 +144,7 @@ def cycle(workspace, replay=None):
         "evidence": evidence,
         "current_execution": execution,
         "next_proposal": propose(reports),
-        "paper_candidates": [],
+        "paper_candidates": reports.get("QL-CONFIRMATION-001", {}).get("paper_candidates", []),
     }
     write(workspace / "agent-handoff.json", report)
     return report

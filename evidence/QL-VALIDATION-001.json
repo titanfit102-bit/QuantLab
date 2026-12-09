@@ -1,6 +1,6 @@
 {
-  "workflow_run": 48411085882,
-  "commit": "0077dc73847f681df444c68eecb9df1d95971213",
+  "workflow_run": 48413049419,
+  "commit": "c43aa2e53790025f8139399a28e7540020350f1e",
   "experiment_id": "QL-VALIDATION-001",
   "classification": "retrospective",
   "dataset_id": "3797937d89a53474bd28c6e7a570f49eab84129c6cccc200e1617760e9665fd3",
@@ -16,13 +16,13 @@
     "ReturnShock: 1285 prefix comparisons passed"
   ],
   "unique_window_exports": {
-    "2026-07-04/2026-08-01": "c251d7e803617a6fbbc165f9804bd97d0b031ff5491e74eb4e3283b61cc1b7e1",
-    "2026-08-01/2026-08-15": "d09cbc44bf7044be82289475f1b622e2ac9bd74819374e52eebba7eb8bb379db",
-    "2026-08-15/2026-08-29": "581adc155c13ef5f88bf4258464e63b3328a53d152650b4b21ffa3d0180bb61c",
-    "2026-07-18/2026-08-15": "7176161f5a8e2c8d180d1671126b2637e0505b08fd9d8b8b8be7ef89c9c824b6",
-    "2026-08-29/2026-09-12": "768fb9259f94d0820e9c6a4d6980a204972c35063cf4f3fbb7360d732e336890",
-    "2026-08-01/2026-08-29": "117b95c0c147cead1cecac096cc92e181ae7194e1c149dd5e92833afe4102996",
-    "2026-09-12/2026-09-26": "2668dd416f198a4bdc0630d03a58530033a1bf20c876c869c8868105a7e3e670"
+    "2026-07-04/2026-08-01": "6736b744f3b95bd0a2d8a81128516ca13c4a1ea88b423b3e274c8a9a20ce2632",
+    "2026-08-01/2026-08-15": "709116994393aa027d901621c78120bf277836acd715e69a64a2e06ebef794ad",
+    "2026-08-15/2026-08-29": "9cc790158d9de439156040ff831e80144fc0f73d46635c212198c740d3546588",
+    "2026-07-18/2026-08-15": "a234a4844f999afe29163dd9622cbdf49fcaefd351391c8fdbeda5152b03d7a7",
+    "2026-08-29/2026-09-12": "bb0d35472011d8aceb8700768e595aebedeae78ce082ff83324245e8c61914a4",
+    "2026-08-01/2026-08-29": "cbee61f60e4db83e086f503e537011a53bec401f6480c4b9cbaa61d170f1e561",
+    "2026-09-12/2026-09-26": "84f27157b85b67d23e11eeffa7659eae6894e37db76a477feeca347f8671c7b9"
   },
   "nonoverlapping_test_days": 42,
   "walk_forward_selected_return": -0.004829465186694248,
@@ -37,11 +37,11 @@
     "VolatilityExpansion": 0.009382630502853262,
     "ReturnShock": -0.01027556087133319,
     "cash": 0,
-    "buy_hold": 0.030208523023623535
+    "buy_hold": 0.029916268872243856
   },
   "paired_daily_bootstrap": {
     "PublicBaseline_vs_cash": {
-      "mean_daily_excess": 0.00007351842042047085,
+      "mean_daily_excess": 7.351842042047085e-05,
       "ci_95_unadjusted": [
         -0.0004717571763587939,
         0.0007234309000920628
@@ -50,12 +50,12 @@
       "p_holm": 1
     },
     "PublicBaseline_vs_buy_hold": {
-      "mean_daily_excess": -0.0006387806812799612,
+      "mean_daily_excess": -0.0006320323516425979,
       "ci_95_unadjusted": [
-        -0.0012714102783374186,
-        -0.00020685358456573865
+        -0.0012706209263210148,
+        -0.0002005539246808109
       ],
-      "p_one_sided": 0.9760119940029985,
+      "p_one_sided": 0.9740129935032483,
       "p_holm": 1
     },
     "Momentum24_vs_cash": {
@@ -68,30 +68,30 @@
       "p_holm": 1
     },
     "Momentum24_vs_buy_hold": {
-      "mean_daily_excess": -0.0005754679903753732,
+      "mean_daily_excess": -0.0005687196607380099,
       "ci_95_unadjusted": [
-        -0.0010394372508586171,
-        -0.00014701328836805967
+        -0.00103803559197078,
+        -0.00013627342155262507
       ],
-      "p_one_sided": 0.9930034982508745,
+      "p_one_sided": 0.992503748125937,
       "p_holm": 1
     },
     "RangeReversion_vs_cash": {
-      "mean_daily_excess": -0.000045850518673631215,
+      "mean_daily_excess": -4.5850518673631215e-05,
       "ci_95_unadjusted": [
         -0.000107041574638462,
-        0.000015421259802345893
+        1.5421259802345893e-05
       ],
       "p_one_sided": 0.9380309845077461,
       "p_holm": 1
     },
     "RangeReversion_vs_buy_hold": {
-      "mean_daily_excess": -0.0007581496203740633,
+      "mean_daily_excess": -0.0007514012907367,
       "ci_95_unadjusted": [
-        -0.001718521040845033,
-        0.000027577869820695157
+        -0.0017157177230693373,
+        3.699683551956172e-05
       ],
-      "p_one_sided": 0.9460269865067467,
+      "p_one_sided": 0.9440279860069966,
       "p_holm": 1
     },
     "EmaTrend_vs_cash": {
@@ -104,12 +104,12 @@
       "p_holm": 1
     },
     "EmaTrend_vs_buy_hold": {
-      "mean_daily_excess": -0.00032762646512109656,
+      "mean_daily_excess": -0.0003208781354837333,
       "ci_95_unadjusted": [
-        -0.0006557084225078444,
-        0.000017066278755526043
+        -0.0006531542857170846,
+        2.1275610320112403e-05
       ],
-      "p_one_sided": 0.974512743628186,
+      "p_one_sided": 0.9705147426286856,
       "p_holm": 1
     },
     "DonchianBreakout_vs_cash": {
@@ -122,30 +122,30 @@
       "p_holm": 1
     },
     "DonchianBreakout_vs_buy_hold": {
-      "mean_daily_excess": -0.0005236974514029893,
+      "mean_daily_excess": -0.0005169491217656261,
       "ci_95_unadjusted": [
-        -0.0007353018789555145,
-        -0.00033434371402716955
+        -0.000729385229537252,
+        -0.0003255661265440497
       ],
       "p_one_sided": 1,
       "p_holm": 1
     },
     "RsiRecovery_vs_cash": {
-      "mean_daily_excess": -0.000047241860951034786,
+      "mean_daily_excess": -4.7241860951034786e-05,
       "ci_95_unadjusted": [
         -0.00013328118368174274,
-        0.00002689188173185134
+        2.689188173185134e-05
       ],
       "p_one_sided": 0.8810594702648675,
       "p_holm": 1
     },
     "RsiRecovery_vs_buy_hold": {
-      "mean_daily_excess": -0.0007595409626514669,
+      "mean_daily_excess": -0.0007527926330141035,
       "ci_95_unadjusted": [
-        -0.0017083791190275319,
-        0.00003511710494206547
+        -0.0017069774601396893,
+        4.39570738641997e-05
       ],
-      "p_one_sided": 0.9435282358820589,
+      "p_one_sided": 0.9415292353823088,
       "p_holm": 1
     },
     "MacdCross_vs_cash": {
@@ -158,10 +158,10 @@
       "p_holm": 1
     },
     "MacdCross_vs_buy_hold": {
-      "mean_daily_excess": -0.0010641247006817106,
+      "mean_daily_excess": -0.0010573763710443474,
       "ci_95_unadjusted": [
-        -0.0014852570470147801,
-        -0.0007003133590427849
+        -0.0014838553881269376,
+        -0.0006938594015151548
       ],
       "p_one_sided": 1,
       "p_holm": 1
@@ -176,12 +176,12 @@
       "p_holm": 1
     },
     "VolatilityExpansion_vs_buy_hold": {
-      "mean_daily_excess": -0.0004884017355300239,
+      "mean_daily_excess": -0.00048165340589266065,
       "ci_95_unadjusted": [
-        -0.0009504659945387538,
-        -0.00004586973846870943
+        -0.0009476626767630582,
+        -3.2539993363067145e-05
       ],
-      "p_one_sided": 0.9810094952523738,
+      "p_one_sided": 0.9785107446276862,
       "p_holm": 1
     },
     "ReturnShock_vs_cash": {
@@ -194,12 +194,12 @@
       "p_holm": 1
     },
     "ReturnShock_vs_buy_hold": {
-      "mean_daily_excess": -0.0009580492051825196,
+      "mean_daily_excess": -0.0009513008755451564,
       "ci_95_unadjusted": [
-        -0.001813457725198631,
-        -0.00024599484481218915
+        -0.0018081110544491315,
+        -0.00023803280511110655
       ],
-      "p_one_sided": 0.9830084957521239,
+      "p_one_sided": 0.9820089955022488,
       "p_holm": 1
     }
   },
@@ -280,5 +280,6 @@
       "test_net_return": 0.0003429839663071643,
       "test_minus_validation_net_return": 0.0044812022657125805
     }
-  ]
+  ],
+  "registration_sha256": "4097cace614bd5a2c177d37a4ac41d01841ed3fcd8e24d3f65c5a1c5ff131705"
 }

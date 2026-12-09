@@ -69,7 +69,7 @@ footer{color:var(--muted);border-top:1px solid var(--border);padding:24px 0;font
 <header><div class="shell">
 <a class="brand" href="#overview">Quant<b>Lab</b></a>
 <nav aria-label="Navigimi"><a href="#research">Strategjitë</a><a href="#models">Modelet AI</a><a href="#paper">Simulimi</a><a href="#history">Historiku</a></nav>
-<a class="repo" href="https://github.com/titanfit102-bit/QuantLab">GitHub ↗</a>
+<a class="repo" href="https://github.com/titanfit102-bit/QuantLab">GitHub</a>
 </div></header>
 <main class="shell" id="overview">
 <h1>Laboratori kërkimor</h1>
@@ -133,7 +133,7 @@ const kpis=[
   ["Strategji të testuara",count.format(Object.keys(d.exploratory.strategies).length)],
   ["Modele AI",count.format(Object.keys(d.ai.models).length)],
   ["Kthimi walk-forward",signed(v.walk_forward_selected_return),v.walk_forward_selected_return<0?"value-red":"value-green"],
-  ["Kandidatë për simulim",count.format(v.paper_candidates.length)]
+  ["Kandidatë për simulim",count.format(d.candidates.length)]
 ];
 for(const [label,value,color] of kpis){
   const tile=add(id("headline"),"div",undefined,"card");
