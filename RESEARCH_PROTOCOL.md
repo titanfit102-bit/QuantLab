@@ -68,3 +68,25 @@ It is never an optimizer input. The scheduled job checks the official asset only
 period closes, pins the published manifest, then evaluates the existing registered strategy
 and criteria. Result and registration hashes enter the same ledger format. Eligibility
 still requires the independent existing user-approval guard before a simulated opening.
+
+## v1.0 operating instructions
+
+The existing ChatGPT QuantLab Research Agent is a separate scheduled task. Its configuration
+and recorded run history did not establish an unattended GitHub read-and-write connection for
+this specific task at release. ChatGPT can use supported GitHub connections when available and
+writes may require approval. Use the existing GitHub inbox to transfer a public proposal after
+authorized review. Without a valid proposal in the inbox, the deterministic generator continues
+on schedule. This release adds no paid integration or new automation.
+
+GitHub Actions runs the health and handoff job on Mondays at 05:41 UTC and the research job on
+Tuesdays at 06:26 UTC. The bounded research workflow supports a manual run through its existing
+**Run workflow** control. On an eligible run it registers at most one experiment, or takes the
+frozen confirmation path after official data becomes available. Check the committed
+[ledger](research/ledger.json) for provenance and the journal for a pending or failed attempt.
+The scheduled research path has a nine-window historical budget and up to two attempts per
+registration. A workflow triggered by a code push verifies the release without consuming a
+research allocation. A configured calendar schedule is separate from proof of a cron execution.
+
+For local verification use `python -m unittest discover -s tests -v`. To inspect the current
+handoff without starting a research attempt, use
+`python -m scripts.research_loop --workspace PATH` with a fresh output directory.

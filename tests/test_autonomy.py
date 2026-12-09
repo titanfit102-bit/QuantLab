@@ -53,6 +53,64 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(self_calls.count(engine.VALIDATION), 3)
         self.assertEqual(set(self_calls), {engine.TRAIN, engine.VALIDATION})
 
+    def test_autonomous_signals_and_regimes_are_invariant_to_future_candles(self):
+        start = history.timestamp("2024-06-01")
+        rows = [
+            [start + i * history.HOUR_MS, price, price + 1, price - 1, price, 1]
+            for i in range(750) for price in [100 + (i % 43) * 0.1]
+        ]
+        prefix = engine.Market(rows[:730])
+        full = engine.Market(rows[:730] + [
+            [row[0], row[1] * 20, row[2] * 20, row[3] * 20, row[4] * 20, row[5]]
+            for row in rows[730:]
+        ])
+        for family in engine.FAMILIES:
+            parameters = {"lookback": 24, "threshold_bps": 50}
+            for previous in (721, 729):
+                self.assertEqual(full.signals(family, previous, parameters),
+                                 prefix.signals(family, previous, parameters))
+        self.assertEqual(full.regime(730), prefix.regime(730))
+
+    def test_gap_and_first_returning_candle_cannot_fill(self):
+        start = history.timestamp("2024-06-01")
+        rows = [
+            [start + i * history.HOUR_MS, 100, 100, 100, 100, int(i != 750)]
+            for i in range(768)
+        ]
+        market = engine.Market(rows)
+        window = ("2024-07-02", "2024-07-03")
+        with patch.object(market, "signals", side_effect=lambda family, i, params: (i in (749, 750), False)):
+            result, *_ = market.simulate("trend", {}, window)
+        self.assertEqual(result["trades"], 0)
+        self.assertEqual(result["suppressed_gap_fills"], 2)
+
+    def test_gap_at_window_boundary_fails_closed_for_both_benchmarks(self):
+        start = history.timestamp("2024-06-01")
+        window = ("2024-07-02", "2024-07-03")
+        for missing in (743, 744, 766, 767):
+            with self.subTest(missing=missing):
+                rows = [
+                    [start + i * history.HOUR_MS, 100, 100, 100, 100, int(i != missing)]
+                    for i in range(768)
+                ]
+                with self.assertRaisesRegex(ValueError, "Boundary candle"):
+                    engine.Market(rows).simulate("trend", {"lookback": 24, "threshold_bps": 50}, window)
+
+    def test_known_prior_exploration_is_flagged_on_half_open_dates(self):
+        class Market:
+            def simulate(self, family, params, dates):
+                metrics = {"net_return": 0.0, "max_drawdown": 0.0, "trades": 0}
+                return metrics, [0.0] * 28, metrics, [0.0] * 28, ["sideways"] * 28
+
+        for window, overlap in ((("2026-04-01", "2026-07-01"), False),
+                                (("2026-07-01", "2026-10-01"), True)):
+            with self.subTest(window=window):
+                plan = {"family": "trend", "test": window,
+                        "grid": [{"lookback": 24, "threshold_bps": 50}]}
+                report = engine.evaluate(plan, Market())
+                self.assertEqual(report["classification"], "retrospective")
+                self.assertIs(report["overlaps_prior_exploration"], overlap)
+
     def test_confirmation_dates_are_rejected_by_research_market(self):
         with self.assertRaisesRegex(ValueError, "Confirmation"):
             engine.Market([[history.timestamp("2027-01-01"), 100, 100, 100, 100, 1]])

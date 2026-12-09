@@ -103,3 +103,11 @@ ran a valid structured breakout submission through the inbox on actual archived 
 The weekly research workflow is configured. Its initial push-triggered verification passed. A
 calendar-triggered run is still pending. The 2027Q1 test and full historical eligibility review
 remain gated on the official archive. No new virtual position was opened.
+
+## v1.0
+
+Active implementation closes with the release. Periodic research uses the existing bounded
+GitHub workflow and deterministic fallback. The three historical runs retain their original
+numbers after the release audit. The frozen confirmation still awaits official 2027Q1 data.
+See [operating instructions](RESEARCH_PROTOCOL.md#v10-operating-instructions) and
+[release audit](AUDIT.md#v10-release-audit).

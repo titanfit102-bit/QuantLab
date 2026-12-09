@@ -18,6 +18,7 @@ MAX_EXPERIMENTS = 9
 DAYS_MS = 24 * history.HOUR_MS
 TRAIN = ("2021-08-01", "2023-01-01")
 VALIDATION = ("2023-01-01", "2024-01-01")
+PREVIOUSLY_EXPLORED = ("2026-07-01", "2026-10-01")
 TEST_EDGES = ("2024-07-01", "2024-10-01", "2025-01-01", "2025-04-01", "2025-07-01",
               "2025-10-01", "2026-01-01", "2026-04-01", "2026-07-01", "2026-10-01")
 
@@ -89,7 +90,9 @@ class Market:
         balance, position = WALLET, 0.0
         equity, pnl = [], []
         first, final = self.rows[start], self.rows[stop - 1]
-        require(first[5] > 0 and final[5] > 0, "Boundary candle is untradable")
+        require(first[5] > 0 and final[5] > 0
+                and self.rows[start - 1][5] > 0 and self.rows[stop - 2][5] > 0,
+                "Boundary candle is untradable or immediately follows a missing candle")
         passive_quantity = STAKE / (first[1] * (1 + COST) * (1 + FEE))
         passive = []
         suppressed_fills = 0
@@ -165,8 +168,11 @@ def evaluate(plan, market):
         item["mean_daily_excess"] > 0 and item["p_adjusted_experiment_budget"] <= 0.05
         for item in comparisons.values()
     ) and metrics["trades"] >= 20
+    test_start, test_end = plan["test"]
+    overlaps_prior_exploration = test_start < PREVIOUSLY_EXPLORED[1] and test_end > PREVIOUSLY_EXPLORED[0]
     return {
         "classification": "retrospective",
+        "overlaps_prior_exploration": overlaps_prior_exploration,
         "hypothesis_supported_in_historical_window": positive,
         "decision": "historical_signal_only" if positive else "insufficient_or_negative",
         "validation_choice": chosen,

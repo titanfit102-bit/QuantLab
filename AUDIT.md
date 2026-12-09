@@ -46,3 +46,21 @@
   gating, an unpublished response, publication discovery, result and ledger compatibility, and
   rejection of a repeated confirmation. The post-publication Kraken/Freqtrade path and the
   calendar trigger await their actual future conditions.
+
+## v1.0 release audit
+
+Chronological prefix checks cover the frozen Freqtrade baselines. Added regression checks for all
+four autonomous rule families verify that changing candles after the signal cannot change that
+signal or the prior-day regime. The autonomous runner uses the preceding close for decisions and
+only models an opening price when the corresponding source hour has a recorded trade.
+
+The gap guard now also applies to the mandatory first and final window executions for both the
+strategy and the benchmark. A backtest with a missing boundary candle or an observed boundary
+candle immediately following a missing candle fails closed. Regression fixtures exercise both
+boundaries, missing hours and the first returning hour. The three published autonomous reports
+were recomputed on the same hashed Kraken inputs and retain their original numerical results.
+
+All QL-AUTO windows are retrospective. Known reuse of 2026Q3 by exploratory, validation and
+FreqAI work is flagged explicitly in new reports. The other test allocations are held out of
+parameter selection for this engine. Their lack of a known overlap in this repository is not
+evidence of an independently untouched sample. The frozen confirmation is a separate registration.
