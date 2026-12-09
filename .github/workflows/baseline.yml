@@ -34,7 +34,8 @@ jobs:
           assert c["exchange"]["name"] == "kraken"
           assert not c["exchange"]["key"] and not c["exchange"]["secret"]
           assert c["exchange"]["pair_whitelist"] == ["BTC/EUR"]
-          assert not c["api_server"]["enabled"]
+          assert not c.get("api_server", {}).get("enabled", False)
+          assert not c.get("telegram", {}).get("enabled", False)
           assert c["fee"] == 0.004
           print("Simulation-only checks passed.")
           PY

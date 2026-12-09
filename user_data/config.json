@@ -52,12 +52,6 @@
       "method": "StaticPairList"
     }
   ],
-  "telegram": {
-    "enabled": false
-  },
-  "api_server": {
-    "enabled": false
-  },
   "initial_state": "stopped",
   "internals": {
     "process_throttle_secs": 5
