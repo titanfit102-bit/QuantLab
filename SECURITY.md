@@ -17,8 +17,9 @@ strategy and a separate, unexpired user approval for that specific opening. The 
 map starts empty. Keep the SQLite ledger local and private. Workflow jobs test guards and arithmetic
 in temporary fixtures rather than execute paper opens or closes.
 
-The Phase 11 publication jobs limit their GitHub write token to the journal, registered plans
-and public evidence. Checkout does not persist credentials. The simulation processes are
+The Phase 11 publication job receives a repository-scoped GitHub contents write token. The
+publication script stages the journal, registered plans, the ledger and public evidence. Checkout
+does not persist credentials. The simulation processes are
 launched with the publication token removed. Agent input is bounded, validated JSON and cannot
 supply code, data URLs, dates outside policy, or capital. Confirmation uses a separately
 verified, byte-pinned registration and refuses artifacts incompatible with the ledger.

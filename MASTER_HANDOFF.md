@@ -16,3 +16,10 @@ The official archive manifest must be registered before running the confirmation
 workflow reports readiness. The public ChatGPT QuantLab Research Agent can consume the handoff
 format in [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md). Paper positions require separate explicit
 approval even if a candidate passes. Cloudflare experiment 001 is outside this repository.
+
+Phase 11 verification used [run 48416168779](https://github.com/titanfit102-bit/QuantLab/actions/runs/48416168779)
+and the [public research register](research/ledger.json). The recurring runner picks at most one
+registered attempt. Before stepping in, inspect `research/autonomy/state.json` for retries
+and the linked provenance. Use the [proposal inbox](research/proposals/README.md) to submit
+new hypotheses. The currently registered holdout remains immutable and the runner checks for
+publication only after 2027-04-01 UTC.

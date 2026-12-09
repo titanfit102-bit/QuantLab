@@ -46,7 +46,7 @@ class Market:
 
     def window(self, dates):
         start, stop = map(history.timestamp, dates)
-        require(self.first + 720 * history.HOUR_MS <= start < stop <= self.end, "Window outside warmed data")
+        require(self.first + 721 * history.HOUR_MS <= start < stop <= self.end, "Window outside warmed data")
         return (start - self.first) // history.HOUR_MS, (stop - self.first) // history.HOUR_MS
 
     def regime(self, first_hour):

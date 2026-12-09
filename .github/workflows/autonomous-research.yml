@@ -47,6 +47,10 @@ jobs:
           set -euo pipefail
           # Provenance belongs to this checkout even if main advanced before the job started.
           export GITHUB_SHA="$(git rev-parse HEAD)"
+          if [[ "$QUANTLAB_EVENT" == push && -f research/autonomy/state.json ]]; then
+            echo "Verification-only push. Existing test allocations are preserved."
+            exit 0
+          fi
           confirmation="$(env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.confirmation_release register --workspace "$RUNNER_TEMP/ql-confirmation")"
           if [[ "$confirmation" == ready ]]; then
             bash scripts/publish_research_state.sh "Record frozen confirmation attempt $GITHUB_RUN_ID"

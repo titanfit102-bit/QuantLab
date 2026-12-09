@@ -54,9 +54,11 @@ def register():
 def execute(workspace):
     require(autonomy.hash_file(confirmatory.REGISTRATION) == FROZEN_HASH, "Frozen registration was modified")
     identity = autonomy.provenance()
+    require(identity["workflow_run"] is not None, "Durable confirmation requires a GitHub Actions run")
     if RESULT.exists():
         report = autonomy.read(RESULT)
-        require(report["registration_sha256"] == FROZEN_HASH, "Stored confirmation has invalid provenance")
+        require(report["registration_sha256"] == FROZEN_HASH and type(report["workflow_run"]) is int,
+                "Stored confirmation has invalid provenance")
     else:
         state = autonomy.read(STATE)
         attempt = state["attempts"][-1]

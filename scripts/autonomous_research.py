@@ -116,7 +116,8 @@ def generator(state):
 
 def next_proposal(state):
     seen = state["inbox"]
-    for path in sorted(Path("research/proposals").glob("*.json"))[:20]:
+    inspected = 0
+    for path in sorted(Path("research/proposals").glob("*.json")):
         if path.is_symlink() or not path.is_file():
             continue
         with path.open("rb") as proposal_stream:
@@ -124,6 +125,9 @@ def next_proposal(state):
         digest = kraken.sha256(raw)
         if digest in seen:
             continue
+        if inspected >= 20:
+            break
+        inspected += 1
         try:
             require(len(raw) <= 4096, "Proposal exceeds size budget")
             proposal = validate_proposal(json.loads(raw))
@@ -152,7 +156,7 @@ def provenance():
 
 
 def update_ledger(entry, result=None):
-    if not any(item["workflow_run"] is not None for item in entry["attempts"]):
+    if entry["attempts"][-1]["workflow_run"] is None:
         return
     code = entry["experiment_id"]
     ledger = read(LEDGER)
@@ -174,7 +178,9 @@ def reconcile(state, entry):
     if not result.is_file():
         return False
     report = read(result)
-    require(report["experiment_id"] == code
+    attempt = entry["attempts"][-1]
+    require(all(report[key] == attempt[key] for key in ("commit", "workflow_run", "workflow_attempt"))
+            and report["experiment_id"] == code
             and report["registration_sha256"] == hash_file(registration_path(code))
             and report["experiment_fingerprint"] == entry["fingerprint"],
             "Saved result differs from registry")

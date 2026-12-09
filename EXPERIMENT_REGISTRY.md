@@ -104,3 +104,21 @@ holds parameters fixed and requires data from 2027-01-04 to 2027-04-01 UTC. The 
 This experiment requires at least 20 closed trades, a 5% drawdown limit and evidence against
 both cash and matched-exposure buy-and-hold after the registered cost stresses. Qualification
 alone authorizes no paper opening.
+
+## Phase 11 autonomous cycles
+
+[GitHub Actions run 48416168779](https://github.com/titanfit102-bit/QuantLab/actions/runs/48416168779)
+committed each preregistration before running and committed each result afterward. The cycles used
+the same versioned historical data and different quarterly tests. Up to three sets of parameters
+per experiment were evaluated on validation after six training trials.
+
+| Registered hypothesis | Held-back UTC sample | Strategy return | Matched Buy and Hold | Adjusted inference |
+| --- | --- | ---: | ---: | --- |
+| [QL-AUTO-001 · trend](evidence/QL-AUTO-001.json) | 2024Q3 | −1.5442% | −0.3357% | Insufficient or negative |
+| [QL-AUTO-002 · momentum](evidence/QL-AUTO-002.json) | 2024Q4 | −0.8058% | +5.6685% | Insufficient or negative |
+| [QL-AUTO-003 · mean reversion](evidence/QL-AUTO-003.json) | 2025Q1 | −1.8984% | −1.6389% | Insufficient or negative |
+
+Cash returned zero in all three windows. All six adjusted p-values were 1.0. All four regime
+labels occurred across the experiments. Some individual quarter/regime combinations had no days
+and report null rather than an invented result. The next deterministic proposal concerns a
+breakout rule and has not consumed a test allocation.

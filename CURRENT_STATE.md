@@ -92,3 +92,14 @@ The research engine uses this pinned history and isolates the frozen 2027Q1 samp
 The [bounded research workflow](https://github.com/titanfit102-bit/QuantLab/actions/workflows/autonomous-research.yml)
 registers attempts and keeps research evidence in Git. Agent proposals follow the
 [public JSON contract](research/proposals/README.md).
+
+[Run 48416168779](https://github.com/titanfit102-bit/QuantLab/actions/runs/48416168779) completed
+and published three consecutive cycles with negative results. They are linked from the
+[registry](EXPERIMENT_REGISTRY.md#phase-11-autonomous-cycles). An independent local retry test
+rejected a corrupted dataset, retained its technical failure, reran the identical registration
+on the real archive and returned an idempotent no-op after completion. A separate local test
+ran a valid structured breakout submission through the inbox on actual archived candles.
+
+The weekly research workflow is configured. Its initial push-triggered verification passed. A
+calendar-triggered run is still pending. The 2027Q1 test and full historical eligibility review
+remain gated on the official archive. No new virtual position was opened.

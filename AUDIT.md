@@ -24,3 +24,25 @@
 - The first cron-triggered health run is future. Push-triggered executions tested the same commands. GitHub may delay or disable schedules. No 24/7 service, authenticated exchange integration or AI API was deployed.
 - Security review covered repo config, workflow permissions, token persistence, user guards, data validation and immutable dependency references. It did not establish the absence of vulnerabilities in upstream images or GitHub Actions. A complete third-party SBOM and vulnerability inventory was not independently verified.
 - The public dashboard builds every health run from committed research evidence. It does not publish private ledger details or provide a continuously hosted application.
+
+## Phase 11 verification
+
+- The [combined manifest](evidence/kraken-history-v1.json) records 46,006 observed hours, 26
+  explicit zero-volume gaps, part validators, source hashes and a canonical OHLCV SHA-256.
+  A real runner rebuilt it with bounded HTTP range reads. It did not download or compute a
+  checksum over every byte of the complete market archive.
+- [The bootstrap workflow run](https://github.com/titanfit102-bit/QuantLab/actions/runs/48416168779)
+  created three pairs of registration and result commits. Each report has the actual workflow ID,
+  code commit, prior registration commit, registration hash and input hash. The main ledger
+  includes all three reports. Historical performance remains retrospective.
+- A local run with deliberately corrupted normalized data failed closed. The identical
+  registration recovered using the real pinned data. A second execution after completion
+  emitted a no-op. Unit tests cover interruption, retry exhaustion, duplicate proposals, train
+  and validation isolation, and refusing any 2027 confirmation data as optimizer input.
+- A real local experiment consumed a structured proposal and scored it on actual archived data.
+  This verifies the repository inbox fallback. It does not show automated execution from the
+  existing ChatGPT conversation or require making changes to that automation.
+- The frozen plan and strategy file hashes match the pre-Phase-11 commit. Unit tests cover date
+  gating, an unpublished response, publication discovery, result and ledger compatibility, and
+  rejection of a repeated confirmation. The post-publication Kraken/Freqtrade path and the
+  calendar trigger await their actual future conditions.

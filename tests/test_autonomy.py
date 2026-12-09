@@ -114,3 +114,38 @@ class PublicationTests(unittest.TestCase):
             network.return_value.__enter__.return_value.status = 200
             network.return_value.__enter__.return_value.headers = {"ETag": '"official"'}
             self.assertEqual(release.availability(plan, date(2027, 4, 1)), "available")
+
+    def test_confirmatory_result_round_trips_into_handoff_without_repeat(self):
+        from scripts import research_loop
+
+        with TemporaryDirectory() as temporary, chdir(temporary):
+            release.confirmatory.REGISTRATION.parent.mkdir()
+            release.confirmatory.REGISTRATION.write_bytes(PLAN)
+            plan = json.loads(PLAN)
+            release.research_suite.CONFIG.parent.mkdir()
+            release.research_suite.CONFIG.write_text("{}")
+            autonomy.write(autonomy.LEDGER, {"experiments": {
+                release.EXPERIMENT: {"registration": str(release.confirmatory.REGISTRATION),
+                                     "result": None, "failed_workflow_runs": []}
+            }})
+            extracted = {
+                "dataset_id": "fixture",
+                "ohlcv_sha256": "a" * 64,
+                "source_member_sha256": "b" * 64,
+            }
+            data = Path("cached")
+            autonomy.write(data / "manifest.json", extracted)
+            fixture = {"experiment_id": release.EXPERIMENT, "classification": "confirmatory",
+                       "registration_sha256": release.FROZEN_HASH, "paper_candidates": []}
+            with (patch.object(autonomy, "provenance", return_value=IDENTITY),
+                  patch.object(release, "availability", return_value="available"),
+                  patch.object(release.kraken, "build", return_value=data) as fetch,
+                  patch.object(release.confirmatory, "execute", return_value=fixture)):
+                self.assertEqual(release.register(), "ready")
+                self.assertEqual(release.execute(Path("workspace")), "recorded")
+                self.assertEqual(release.register(), "already_recorded")
+                fetch.assert_called_once()
+            self.assertTrue(Path(plan["dataset_manifest"]).is_file())
+            evidence, reports = research_loop.review(autonomy.read(autonomy.LEDGER))
+            self.assertEqual(evidence[release.EXPERIMENT]["state"], "verified_report")
+            self.assertEqual(reports[release.EXPERIMENT]["commit"], IDENTITY["commit"])
