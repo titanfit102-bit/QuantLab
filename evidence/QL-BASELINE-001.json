@@ -1,0 +1,33 @@
+{
+  "workflow_run": 48408854867,
+  "commit": "be6c209034d43cc7455e66c94e883292ef10e4a8",
+  "freqtrade_version": "2026.10",
+  "strategy": "PublicBaseline",
+  "pair": "BTC/EUR",
+  "first_candle_utc": "2026-11-20T00:00:00+00:00",
+  "last_candle_utc": "2026-12-06T23:00:00+00:00",
+  "fee_per_side": 0.004,
+  "fee_verified_on_exported_trades": true,
+  "dataset": {
+    "source": "Kraken public OHLC",
+    "pair": "BTC/EUR",
+    "candles": 480,
+    "start_utc": "2026-11-17T00:00:00+00:00",
+    "last_utc": "2026-12-06T23:00:00+00:00",
+    "sha256": "ed53981fe8a0a9053f018f1362c92480192d40d187fa7ae519bf58b9fcc95c3f"
+  },
+  "result_zip_sha256": "ca94fddcdfce99d8ab8519c6aa95c86637ed11e575cf85872785dc9231c995d2",
+  "metrics": {
+    "total_trades": 5,
+    "profit_total": -0.0031600339299999998,
+    "profit_total_abs": -3.16003393,
+    "max_drawdown_account": 0.009128996612019002,
+    "wins": 1,
+    "losses": 4,
+    "draws": 0,
+    "profit_factor": 0.6559192488517365,
+    "starting_balance": 1000,
+    "final_balance": 996.83996607,
+    "stake_amount": 100
+  }
+}

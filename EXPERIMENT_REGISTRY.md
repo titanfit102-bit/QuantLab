@@ -15,5 +15,11 @@ public moving-average strategy and export a result with an auditable fee and dat
 - Acceptance: one verified export with the registered window, fixed data hash and consistent P&L.
 - Failure: [run 48407546589](https://github.com/titanfit102-bit/QuantLab/actions/runs/48407546589)
   stopped at container startup. No backtest result.
+- Follow-up failure: [run 48408556096](https://github.com/titanfit102-bit/QuantLab/actions/runs/48408556096)
+  rejected the optional Telegram object before exporting a result.
+- Verified run: [48408854867](https://github.com/titanfit102-bit/QuantLab/actions/runs/48408854867).
+  [Result JSON](evidence/QL-BASELINE-001.json) records five trades, one win, four losses,
+  −€3.16003393 net P&L, and 0.9129% maximum account drawdown. The [result bundle](https://github.com/titanfit102-bit/QuantLab/actions/runs/48408854867/artifacts/16335199104)
+  expires on 2026-12-16.
 - Scientific scope: engineering baseline. Out-of-sample, benchmark, uncertainty and separate
   spread and slippage models are pending.
