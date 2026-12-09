@@ -50,3 +50,6 @@ diagnostic. They do not designate untouched confirmation data. The test revalues
 under registered adverse execution scenarios, so changes in spread or slippage do not re-trigger
 the original entries, stop-losses or exits. Order-book observations would be needed to calibrate
 these scenario assumptions. The bootstrap inference is exploratory and limited by the short sample.
+
+- [Run 48410735132](https://github.com/titanfit102-bit/QuantLab/actions/runs/48410735132) failed
+  before the checks because the Python diagnostic's mount path shadowed Freqtrade's package.

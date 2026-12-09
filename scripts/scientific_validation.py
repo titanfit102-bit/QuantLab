@@ -171,10 +171,10 @@ def run_validation(plan_path, work):
     output = subprocess.check_output(
         [
             "docker", "run", "--rm", "--network=none", "--cap-drop=ALL",
-            "--security-opt=no-new-privileges", "--entrypoint", "python",
-            "-v", f"{Path('scripts/check_lookahead.py').resolve()}:/check.py:ro",
+            "--security-opt=no-new-privileges", "--entrypoint", "python", "-e", "PYTHONPATH=/freqtrade",
+            "-v", f"{Path('scripts/check_lookahead.py').resolve()}:/checks/check.py:ro",
             "-v", f"{Path('user_data/strategies').resolve()}:/strategies:ro",
-            "-v", f"{source.resolve()}:/data:ro", research_suite.IMAGE, "/check.py",
+            "-v", f"{source.resolve()}:/data:ro", research_suite.IMAGE, "/checks/check.py",
             f"/data/{kraken_archive.CANDLES_FILE}", "/strategies", *exploratory["strategies"],
         ],
         text=True,
