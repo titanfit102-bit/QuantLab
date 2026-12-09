@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "family": "momentum",
+  "focus": "bear",
+  "grid": [
+    {
+      "lookback": 12,
+      "threshold_bps": 45
+    },
+    {
+      "lookback": 12,
+      "threshold_bps": 65
+    },
+    {
+      "lookback": 24,
+      "threshold_bps": 45
+    },
+    {
+      "lookback": 24,
+      "threshold_bps": 65
+    },
+    {
+      "lookback": 36,
+      "threshold_bps": 45
+    },
+    {
+      "lookback": 36,
+      "threshold_bps": 65
+    }
+  ],
+  "hypothesis": "Test whether a momentum rule with 12\u201336 hours of memory covers execution costs versus cash and matched buy-and-hold, with bear attribution.",
+  "experiment_id": "QL-AUTO-002",
+  "experiment_fingerprint": "33409e4e7320a1695e493fbc1920b64a7e1b0fa3444c4a94f8b21126cf003834",
+  "source": {
+    "kind": "deterministic",
+    "validation_weak_regime": "bear",
+    "previous_family_runs": 0
+  },
+  "dataset_id": "b348e35ac861437411e0206720cc4146cf1e6f0a9f7b719eeb09df85b2ecde61",
+  "train": [
+    "2021-08-01",
+    "2023-01-01"
+  ],
+  "validation": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "test": [
+    "2024-10-01",
+    "2025-01-01"
+  ],
+  "costs_per_side": {
+    "fee": 0.004,
+    "half_spread": 0.0005,
+    "slippage": 0.0005
+  },
+  "inference_budget": 18
+}

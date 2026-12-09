@@ -16,6 +16,22 @@
         }
       ],
       "status": "completed"
+    },
+    {
+      "experiment_id": "QL-AUTO-002",
+      "family": "momentum",
+      "fingerprint": "33409e4e7320a1695e493fbc1920b64a7e1b0fa3444c4a94f8b21126cf003834",
+      "registration_sha256": "00b49cf2d6684f5f42dae9a67d29d656a8cd255f0c3dd5e1f9def6de98d93b1a",
+      "attempts": [
+        {
+          "commit": "4bd54ca5af3cbfa5e77216e78f63b721b364615e",
+          "workflow_run": 48416168779,
+          "workflow_attempt": 1,
+          "owner": "48416168779-1",
+          "status": "running"
+        }
+      ],
+      "status": "running"
     }
   ],
   "inbox": {}
