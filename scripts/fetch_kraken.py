@@ -6,7 +6,6 @@ from pathlib import Path
 import urllib.request
 import urllib.parse
 import math
-import pandas as pd
 
 UTC = dt.timezone.utc
 START = int(dt.datetime(2026, 11, 17, tzinfo=UTC).timestamp())
@@ -38,12 +37,11 @@ def main():
     rows.sort()
     if [r[0] for r in rows] != list(range(START,END,3600)):
         raise RuntimeError("Incomplete, duplicate, or non-contiguous fixed data")
-    df = pd.DataFrame(rows,columns=["date","open","high","low","close","volume"])
-    df["date"] = pd.to_datetime(df["date"],unit="s",utc=True)
-    path = Path("user_data/data/kraken/BTC_EUR-1h.feather")
+    path = Path("user_data/data/kraken/BTC_EUR-1h.json")
     path.parent.mkdir(parents=True,exist_ok=True)
-    df.to_feather(path)
-    print(json.dumps({"source":"Kraken public OHLC","pair":"BTC/EUR","candles":len(rows),"start_utc":str(df.date.iloc[0]),"last_utc":str(df.date.iloc[-1]),"sha256":hashlib.sha256(path.read_bytes()).hexdigest()}))
+    path.write_text(json.dumps([[r[0]*1000,*r[1:]] for r in rows],separators=(",",":")))
+    print(json.dumps({"source":"Kraken public OHLC","pair":"BTC/EUR","candles":len(rows),"start_utc":dt.datetime.fromtimestamp(rows[0][0],UTC).isoformat(),"last_utc":dt.datetime.fromtimestamp(rows[-1][0],UTC).isoformat(),"sha256":hashlib.sha256(path.read_bytes()).hexdigest()}))
+
 
 if __name__ == "__main__":
     main()
