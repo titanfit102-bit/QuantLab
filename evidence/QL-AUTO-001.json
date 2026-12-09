@@ -1,0 +1,288 @@
+{
+  "experiment_id": "QL-AUTO-001",
+  "experiment_fingerprint": "232b3db1439ddcae978df0caed44c2c0b3039808a7ced590d2b2251e0281a054",
+  "registration_sha256": "042b6d23cb0fe71ceda6970219baaf0f3eb68f00a643f558a447864f27400f84",
+  "registration_commit": "905d954bd5f78e7146329544542de3d550882ae1",
+  "commit": "4bd54ca5af3cbfa5e77216e78f63b721b364615e",
+  "workflow_run": 48416168779,
+  "workflow_attempt": 1,
+  "dataset_id": "b348e35ac861437411e0206720cc4146cf1e6f0a9f7b719eeb09df85b2ecde61",
+  "ohlcv_sha256": "9a9b903889a59471e52c44f2d83c105d77769e1b90f4a5a1ce33c73958eba517",
+  "family": "trend",
+  "hypothesis": "Test whether a trend rule with 60\u201384 hours of memory covers execution costs versus cash and matched buy-and-hold, with bull attribution.",
+  "test": [
+    "2024-07-01",
+    "2024-10-01"
+  ],
+  "python": "3.12.3",
+  "classification": "retrospective",
+  "hypothesis_supported_in_historical_window": false,
+  "decision": "insufficient_or_negative",
+  "validation_choice": {
+    "parameters": {
+      "lookback": 84,
+      "threshold_bps": 40
+    },
+    "train_score": -0.16821133759168977,
+    "train": {
+      "net_return": -0.12911005432228373,
+      "max_drawdown": 0.15640513307762416,
+      "sharpe_daily_annualized": -2.3608258285866155,
+      "sortino_daily_annualized": -3.054145246934136,
+      "trades": 81,
+      "win_rate": 0.2222222222222222,
+      "expectancy_eur": -1.5939512879294284,
+      "profit_factor": 0.4324071398298744,
+      "suppressed_gap_fills": 0
+    },
+    "validation_score": -0.13512537574575936,
+    "validation": {
+      "net_return": 0.022585838733889307,
+      "max_drawdown": 0.046428359104091155,
+      "sharpe_daily_annualized": 0.6456789586748659,
+      "sortino_daily_annualized": 1.17600662324842,
+      "trades": 49,
+      "win_rate": 0.2857142857142857,
+      "expectancy_eur": 0.46093548436509013,
+      "profit_factor": 1.2392142416465168,
+      "suppressed_gap_fills": 0
+    }
+  },
+  "parameter_trials": [
+    {
+      "parameters": {
+        "lookback": 60,
+        "threshold_bps": 20
+      },
+      "train_score": -0.20099575462794336,
+      "train": {
+        "net_return": -0.15956601462424957,
+        "max_drawdown": 0.16571896001477515,
+        "sharpe_daily_annualized": -2.808951402584976,
+        "sortino_daily_annualized": -3.6736594926110544,
+        "trades": 114,
+        "win_rate": 0.21052631578947367,
+        "expectancy_eur": -1.3997018826688512,
+        "profit_factor": 0.39967352072959605,
+        "suppressed_gap_fills": 0
+      }
+    },
+    {
+      "parameters": {
+        "lookback": 60,
+        "threshold_bps": 40
+      },
+      "train_score": -0.180938138286189,
+      "train": {
+        "net_return": -0.14346350869761926,
+        "max_drawdown": 0.14989851835427892,
+        "sharpe_daily_annualized": -2.5803225857500816,
+        "sortino_daily_annualized": -3.4017638134580217,
+        "trades": 105,
+        "win_rate": 0.2,
+        "expectancy_eur": -1.3663191304535205,
+        "profit_factor": 0.4099302818428029,
+        "suppressed_gap_fills": 0
+      }
+    },
+    {
+      "parameters": {
+        "lookback": 72,
+        "threshold_bps": 20
+      },
+      "train_score": -0.1780382210489465,
+      "train": {
+        "net_return": -0.13848022447857344,
+        "max_drawdown": 0.15823198628149227,
+        "sharpe_daily_annualized": -2.442928474651442,
+        "sortino_daily_annualized": -3.133874528320129,
+        "trades": 100,
+        "win_rate": 0.21,
+        "expectancy_eur": -1.3848022447857322,
+        "profit_factor": 0.4443087113452439,
+        "suppressed_gap_fills": 0
+      }
+    },
+    {
+      "parameters": {
+        "lookback": 72,
+        "threshold_bps": 40
+      },
+      "train_score": -0.17325479160594212,
+      "train": {
+        "net_return": -0.13512870199586768,
+        "max_drawdown": 0.15250435844029775,
+        "sharpe_daily_annualized": -2.437801382165681,
+        "sortino_daily_annualized": -3.1076410190493844,
+        "trades": 93,
+        "win_rate": 0.1935483870967742,
+        "expectancy_eur": -1.452996795654492,
+        "profit_factor": 0.4344020610071914,
+        "suppressed_gap_fills": 0
+      },
+      "validation_score": -0.15343624576703085,
+      "validation": {
+        "net_return": 0.007051905528728586,
+        "max_drawdown": 0.057536106368534234,
+        "sharpe_daily_annualized": 0.21625119259549733,
+        "sortino_daily_annualized": 0.39587594137066556,
+        "trades": 60,
+        "win_rate": 0.23333333333333334,
+        "expectancy_eur": 0.11753175881214659,
+        "profit_factor": 1.060213740764596,
+        "suppressed_gap_fills": 0
+      }
+    },
+    {
+      "parameters": {
+        "lookback": 84,
+        "threshold_bps": 20
+      },
+      "train_score": -0.1679762294499365,
+      "train": {
+        "net_return": -0.12917699879959954,
+        "max_drawdown": 0.15519692260134788,
+        "sharpe_daily_annualized": -2.3478949329192735,
+        "sortino_daily_annualized": -3.034605974639036,
+        "trades": 87,
+        "win_rate": 0.20689655172413793,
+        "expectancy_eur": -1.4847930896505737,
+        "profit_factor": 0.4435027087124149,
+        "suppressed_gap_fills": 0
+      },
+      "validation_score": -0.1417923975258837,
+      "validation": {
+        "net_return": 0.01806891903422292,
+        "max_drawdown": 0.055028767425923,
+        "sharpe_daily_annualized": 0.5160980562451626,
+        "sortino_daily_annualized": 0.9282430596192444,
+        "trades": 56,
+        "win_rate": 0.25,
+        "expectancy_eur": 0.32265926846826787,
+        "profit_factor": 1.178931070284346,
+        "suppressed_gap_fills": 0
+      }
+    },
+    {
+      "parameters": {
+        "lookback": 84,
+        "threshold_bps": 40
+      },
+      "train_score": -0.16821133759168977,
+      "train": {
+        "net_return": -0.12911005432228373,
+        "max_drawdown": 0.15640513307762416,
+        "sharpe_daily_annualized": -2.3608258285866155,
+        "sortino_daily_annualized": -3.054145246934136,
+        "trades": 81,
+        "win_rate": 0.2222222222222222,
+        "expectancy_eur": -1.5939512879294284,
+        "profit_factor": 0.4324071398298744,
+        "suppressed_gap_fills": 0
+      },
+      "validation_score": -0.13512537574575936,
+      "validation": {
+        "net_return": 0.022585838733889307,
+        "max_drawdown": 0.046428359104091155,
+        "sharpe_daily_annualized": 0.6456789586748659,
+        "sortino_daily_annualized": 1.17600662324842,
+        "trades": 49,
+        "win_rate": 0.2857142857142857,
+        "expectancy_eur": 0.46093548436509013,
+        "profit_factor": 1.2392142416465168,
+        "suppressed_gap_fills": 0
+      }
+    }
+  ],
+  "validation_regimes": {
+    "bull": {
+      "days": 167,
+      "strategy_return_compounded": -0.019526795694279064,
+      "buy_hold_return_compounded": 0.05818932369030971,
+      "mean_daily_excess_vs_buy_hold": -0.0004622520914597001
+    },
+    "bear": {
+      "days": 34,
+      "strategy_return_compounded": -0.00475447147091046,
+      "buy_hold_return_compounded": 0.027262935366292096,
+      "mean_daily_excess_vs_buy_hold": -0.000934303544194979
+    },
+    "sideways": {
+      "days": 159,
+      "strategy_return_compounded": 0.03178972719705153,
+      "buy_hold_return_compounded": 0.033486692102244975,
+      "mean_daily_excess_vs_buy_hold": -1.4409597290410345e-05
+    },
+    "extreme": {
+      "days": 5,
+      "strategy_return_compounded": 0.015646579618947998,
+      "buy_hold_return_compounded": 0.020173862957511224,
+      "mean_daily_excess_vs_buy_hold": -0.000898111764491305
+    }
+  },
+  "test_metrics": {
+    "net_return": -0.015442331775450513,
+    "max_drawdown": 0.021022021263197965,
+    "sharpe_daily_annualized": -1.520950823526849,
+    "sortino_daily_annualized": -2.493928548284986,
+    "trades": 16,
+    "win_rate": 0.3125,
+    "expectancy_eur": -0.9651457359656552,
+    "profit_factor": 0.5503747733849725,
+    "suppressed_gap_fills": 0
+  },
+  "cash_return": 0.0,
+  "buy_hold": {
+    "net_return": -0.0033566744588641173,
+    "max_drawdown": 0.03218409375339992,
+    "sharpe_daily_annualized": -0.2413841641362947,
+    "sortino_daily_annualized": -0.35120902812147553
+  },
+  "test_regimes": {
+    "bull": {
+      "days": 8,
+      "strategy_return_compounded": -0.0026713774638856824,
+      "buy_hold_return_compounded": -0.00450386621748744,
+      "mean_daily_excess_vs_buy_hold": 0.00022947221130772966
+    },
+    "bear": {
+      "days": 30,
+      "strategy_return_compounded": -0.0010661237642316523,
+      "buy_hold_return_compounded": 0.008547154143608848,
+      "mean_daily_excess_vs_buy_hold": -0.0003204101258186783
+    },
+    "sideways": {
+      "days": 47,
+      "strategy_return_compounded": -0.014324383302667831,
+      "buy_hold_return_compounded": -0.015664957976292304,
+      "mean_daily_excess_vs_buy_hold": 2.705956955279567e-05
+    },
+    "extreme": {
+      "days": 7,
+      "strategy_return_compounded": 0.0026102063060793324,
+      "buy_hold_return_compounded": 0.008465465546998452,
+      "mean_daily_excess_vs_buy_hold": -0.0008296923468319292
+    }
+  },
+  "test_comparisons": {
+    "cash": {
+      "mean_daily_excess": -0.0001669772961177842,
+      "ci_95_unadjusted": [
+        -0.0005133633498863914,
+        0.0001823202640591022
+      ],
+      "p_one_sided": 0.841079460269865,
+      "p_adjusted_experiment_budget": 1.0
+    },
+    "buy_hold": {
+      "mean_daily_excess": -0.0001338323124232676,
+      "ci_95_unadjusted": [
+        -0.000576926595481037,
+        0.000364488272478449
+      ],
+      "p_one_sided": 0.6956521739130435,
+      "p_adjusted_experiment_budget": 1.0
+    }
+  },
+  "paper_candidates": []
+}
