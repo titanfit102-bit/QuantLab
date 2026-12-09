@@ -34,3 +34,9 @@ automatic promotion are outside its scope.
 - [Run 48409907493](https://github.com/titanfit102-bit/QuantLab/actions/runs/48409907493) resolved
   all nine strategies but could not read candles through the container mount. The locally staged
   dataset directory had owner-only traversal permissions. No results were accepted.
+
+- [Run 48410116910](https://github.com/titanfit102-bit/QuantLab/actions/runs/48410116910) passed.
+  The [durable report](evidence/QL-EXPLORATORY-001.json) contains the result for every strategy.
+  The best raw exploratory result was EmaTrend, +€6.2578668 across 11 trades. This fee-only
+  result was observed on the exploratory window. The [export bundle](https://github.com/titanfit102-bit/QuantLab/actions/runs/48410116910/artifacts/16337635994)
+  expires on 2026-12-16.

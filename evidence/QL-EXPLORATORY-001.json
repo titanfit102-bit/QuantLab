@@ -1,0 +1,97 @@
+{
+  "workflow_run": 48410116910,
+  "commit": "cf9de850635889c5d48e6b2705e1e2430a0e1d25",
+  "experiment_id": "QL-EXPLORATORY-001",
+  "classification": "exploratory",
+  "dataset_id": "3797937d89a53474bd28c6e7a570f49eab84129c6cccc200e1617760e9665fd3",
+  "ohlcv_sha256": "d8386d9279402eeb6104eec3eed5626595bf204fe222b3999a1f38dda515d9b9",
+  "config_sha256": "c7a5d5464fb1deba2b3b20b758fa5d3cefac006f95e564bc20e2f9f2664294ae",
+  "export_sha256": "b8942eb698367d8060f4fa3316f43b852e97655377f676938f4ce5ba16646345",
+  "pair": "BTC/EUR",
+  "start_utc": "2026-07-04T00:00:00+00:00",
+  "last_candle_utc": "2026-09-30T23:00:00+00:00",
+  "fee_per_side": 0.004,
+  "strategies": {
+    "PublicBaseline": {
+      "trades": 33,
+      "pnl_eur": -22.183374920000002,
+      "net_return": -0.022183374920000002,
+      "max_account_drawdown": 0.02546593360999998,
+      "profit_factor": 0.49764446622491915,
+      "expectancy_eur": -0.6722234824242425,
+      "win_rate": 0.21212121212121213
+    },
+    "Momentum24": {
+      "trades": 19,
+      "pnl_eur": -1.130029539999999,
+      "net_return": -0.0011300295399999986,
+      "max_account_drawdown": 0.007765297280000027,
+      "profit_factor": 0.9431904780825933,
+      "expectancy_eur": -0.05947523894736837,
+      "win_rate": 0.3157894736842105
+    },
+    "RangeReversion": {
+      "trades": 12,
+      "pnl_eur": -0.69694805,
+      "net_return": -0.0006969480500000002,
+      "max_account_drawdown": 0.0028096517832114603,
+      "profit_factor": 0.8434649985904062,
+      "expectancy_eur": -0.05807900416666667,
+      "win_rate": 0.25
+    },
+    "EmaTrend": {
+      "trades": 11,
+      "pnl_eur": 6.257866800000001,
+      "net_return": 0.0062578667999999985,
+      "max_account_drawdown": 0.01099262761,
+      "profit_factor": 1.3122849110918735,
+      "expectancy_eur": 0.5688969818181819,
+      "win_rate": 0.2727272727272727
+    },
+    "DonchianBreakout": {
+      "trades": 30,
+      "pnl_eur": -7.03255207,
+      "net_return": -0.00703255207,
+      "max_account_drawdown": 0.013545881939999959,
+      "profit_factor": 0.7825462819531782,
+      "expectancy_eur": -0.23441840233333336,
+      "win_rate": 0.23333333333333334
+    },
+    "RsiRecovery": {
+      "trades": 14,
+      "pnl_eur": 0.7955869499999998,
+      "net_return": 0.0007955869499999997,
+      "max_account_drawdown": 0.002835423276942477,
+      "profit_factor": 1.2181715599416008,
+      "expectancy_eur": 0.05682763928571427,
+      "win_rate": 0.42857142857142855
+    },
+    "MacdCross": {
+      "trades": 83,
+      "pnl_eur": -39.65565762,
+      "net_return": -0.03965565762000001,
+      "max_account_drawdown": 0.04005985787999998,
+      "profit_factor": 0.4616104157583148,
+      "expectancy_eur": -0.4777790074698795,
+      "win_rate": 0.20481927710843373
+    },
+    "VolatilityExpansion": {
+      "trades": 30,
+      "pnl_eur": -5.010058730000001,
+      "net_return": -0.005010058730000001,
+      "max_account_drawdown": 0.016034531639999954,
+      "profit_factor": 0.8023551023647909,
+      "expectancy_eur": -0.1670019576666667,
+      "win_rate": 0.26666666666666666
+    },
+    "ReturnShock": {
+      "trades": 37,
+      "pnl_eur": -18.95782083,
+      "net_return": -0.01895782083,
+      "max_account_drawdown": 0.02094021069377225,
+      "profit_factor": 0.14649044073810616,
+      "expectancy_eur": -0.5123735359459459,
+      "win_rate": 0.16216216216216217
+    }
+  }
+}
