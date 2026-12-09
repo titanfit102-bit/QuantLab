@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.sqlite*
+user_data/data/
+user_data/backtest_results/
+user_data/models/
+user_data/logs/
+private/
