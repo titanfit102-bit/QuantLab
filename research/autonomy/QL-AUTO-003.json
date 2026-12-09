@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "family": "reversion",
+  "focus": "sideways",
+  "grid": [
+    {
+      "lookback": 24,
+      "threshold_bps": 140
+    },
+    {
+      "lookback": 24,
+      "threshold_bps": 160
+    },
+    {
+      "lookback": 36,
+      "threshold_bps": 140
+    },
+    {
+      "lookback": 36,
+      "threshold_bps": 160
+    },
+    {
+      "lookback": 48,
+      "threshold_bps": 140
+    },
+    {
+      "lookback": 48,
+      "threshold_bps": 160
+    }
+  ],
+  "hypothesis": "Test whether a reversion rule with 24\u201348 hours of memory covers execution costs versus cash and matched buy-and-hold, with sideways attribution.",
+  "experiment_id": "QL-AUTO-003",
+  "experiment_fingerprint": "9378bb6a6532fbb7e09ce96a87366bb3ba328c80127f37b668b9e4a0f3efbf0d",
+  "source": {
+    "kind": "deterministic",
+    "validation_weak_regime": "bear",
+    "previous_family_runs": 0
+  },
+  "dataset_id": "b348e35ac861437411e0206720cc4146cf1e6f0a9f7b719eeb09df85b2ecde61",
+  "train": [
+    "2021-08-01",
+    "2023-01-01"
+  ],
+  "validation": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "test": [
+    "2025-01-01",
+    "2025-04-01"
+  ],
+  "costs_per_side": {
+    "fee": 0.004,
+    "half_spread": 0.0005,
+    "slippage": 0.0005
+  },
+  "inference_budget": 18
+}

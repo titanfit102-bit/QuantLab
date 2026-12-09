@@ -32,6 +32,22 @@
         }
       ],
       "status": "completed"
+    },
+    {
+      "experiment_id": "QL-AUTO-003",
+      "family": "reversion",
+      "fingerprint": "9378bb6a6532fbb7e09ce96a87366bb3ba328c80127f37b668b9e4a0f3efbf0d",
+      "registration_sha256": "04cab11e907e7236a19fb76483587360e0a20a3cccb23aa327f98b16cf7dffc6",
+      "attempts": [
+        {
+          "commit": "4bd54ca5af3cbfa5e77216e78f63b721b364615e",
+          "workflow_run": 48416168779,
+          "workflow_attempt": 1,
+          "owner": "48416168779-1",
+          "status": "running"
+        }
+      ],
+      "status": "running"
     }
   ],
   "inbox": {}
