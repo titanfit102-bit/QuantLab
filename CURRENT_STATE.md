@@ -17,6 +17,18 @@ and verified the 0.4% fee at entry and exit on each. Net P&L was −€3.1600339
 on a €1,000 virtual wallet. Maximum account drawdown was 0.9129%. The durable
 [summary](evidence/QL-BASELINE-001.json) records the exact values and input hash.
 
-Phase 02 through Phase 10 are pending. The historical baseline uses a short sample and a fixed
+## Phase 02
+
+The historical data engine ingests official quarterly Kraken BTC/EUR archives at one-hour
+resolution. A direct download verified all 2,208 candles from 2026Q3 against strict time and
+OHLCVT checks. The [manifest](evidence/kraken-2026Q3.json) pins the raw CSV member and normalized
+Freqtrade data by SHA-256. A dedicated Actions run verifies the same manifest from Kraken.
+
+The importer rejects every gap, including an hour Kraken omits because no trading occurred.
+It currently uses published single-file quarterly archives. The multipart full-market archive and
+automatic cross-quarter stitching are outside its supported inputs. The Phase 01 window is newer
+than the latest currently published archive and may age out of the live OHLC endpoint.
+
+Phases 03 through 10 are pending. The historical baseline uses a short sample and a fixed
 fee assumption. It currently uses Freqtrade's candle-based execution model without explicit spread
 or slippage. See the experiment registry for parameters.

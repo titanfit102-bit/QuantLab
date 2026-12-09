@@ -1,0 +1,15 @@
+{
+    "candles": 2208,
+    "dataset_id": "3797937d89a53474bd28c6e7a570f49eab84129c6cccc200e1617760e9665fd3",
+    "end_exclusive_utc": "2026-10-01T00:00:00+00:00",
+    "ohlcv_sha256": "d8386d9279402eeb6104eec3eed5626595bf204fe222b3999a1f38dda515d9b9",
+    "pair": "BTC/EUR",
+    "quarter": "2026Q3",
+    "schema_version": 1,
+    "source_etag": "\"caa4a859d2f1c2b3740006d3dadf80ea-69\"",
+    "source_member": "XBTEUR_60.csv",
+    "source_member_sha256": "5083a1a266962f41f19f9f4a830753c9bc5a00764e79ecd489bfc037aee492e5",
+    "source_url": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_2026Q3.zip",
+    "start_utc": "2026-07-01T00:00:00+00:00",
+    "timeframe": "1h"
+}

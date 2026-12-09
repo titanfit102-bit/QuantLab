@@ -4,8 +4,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/baseline.yml'
-      - 'scripts/**'
-      - 'user_data/**'
+      - 'scripts/fetch_kraken.py'
+      - 'scripts/verify_baseline.py'
+      - 'user_data/config.json'
+      - 'user_data/strategies/PublicBaseline.py'
   workflow_dispatch:
 permissions:
   contents: read

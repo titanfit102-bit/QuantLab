@@ -12,4 +12,18 @@ Use a pinned Freqtrade release, fixed UTC dates, completed candles, explicit fee
 Standard hosted Linux runner on public GitHub only. Bounded jobs, no paid runner, no external AI API, no API credentials, read-only workflow token. No untrusted PR execution. Do not publish proprietary strategies or personal information. Check account quotas and terms separately; no absolute guarantee of free usage.
 
 ## Status
-See Actions for actual execution status. Initial phase is a technical smoke test; FreqAI, out-of-sample validation, benchmark comparisons and autonomous research integration are subsequent gates.
+
+The first verified Freqtrade baseline used real BTC/EUR candles and ended at −€3.16 with five
+simulated trades. See the [experiment registry](EXPERIMENT_REGISTRY.md) and
+[verified summary](evidence/QL-BASELINE-001.json).
+
+Build a versioned historical dataset from Kraken's official quarterly archive with Python 3.12:
+
+```bash
+python scripts/kraken_archive.py 2026Q3
+python -m unittest discover -s tests -v
+```
+
+The command writes a SHA-addressed directory under `user_data/data/kraken/versions/`.
+The registered [2026Q3 manifest](evidence/kraken-2026Q3.json) describes the data from July through
+September. See [CURRENT_STATE.md](CURRENT_STATE.md) for phase status and limitations.
