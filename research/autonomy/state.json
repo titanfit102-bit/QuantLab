@@ -28,10 +28,10 @@
           "workflow_run": 48416168779,
           "workflow_attempt": 1,
           "owner": "48416168779-1",
-          "status": "running"
+          "status": "completed"
         }
       ],
-      "status": "running"
+      "status": "completed"
     }
   ],
   "inbox": {}
