@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "family": "breakout",
+  "focus": "bull",
+  "hypothesis": "Test whether 3–7 day range breakouts with 1–1.5% confirmation can outperform cash and equal-capital Buy and Hold after registered costs. Longer ranges and wider entry buffers may reduce false breakouts; bull-regime attribution is descriptive, not an entry filter.",
+  "grid": [
+    {
+      "lookback": 72,
+      "threshold_bps": 100
+    },
+    {
+      "lookback": 72,
+      "threshold_bps": 150
+    },
+    {
+      "lookback": 120,
+      "threshold_bps": 100
+    },
+    {
+      "lookback": 120,
+      "threshold_bps": 150
+    },
+    {
+      "lookback": 168,
+      "threshold_bps": 100
+    },
+    {
+      "lookback": 168,
+      "threshold_bps": 150
+    }
+  ]
+}
