@@ -65,7 +65,11 @@ def strategy_equity(rows, trades, wallet, fee, adverse):
 def buy_and_hold(rows, wallet, stake, fee, adverse):
     entry = rows[0][1] * (1 + adverse) * (1 + fee)
     quantity = stake / entry
-    return [wallet - stake + quantity * row[4] * (1 - adverse) * (1 - fee) for row in rows]
+    proceeds_rate = quantity * (1 - adverse) * (1 - fee)
+    equity = [wallet - stake + proceeds_rate * row[4] for row in rows]
+    # Freqtrade force-exits at the open of the final candle.
+    equity[-1] = wallet - stake + proceeds_rate * rows[-1][1]
+    return equity
 
 
 def metrics(hourly, wallet, pnl=None):

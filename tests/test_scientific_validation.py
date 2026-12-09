@@ -45,6 +45,11 @@ class ValidationTests(unittest.TestCase):
         self.assertLess(validation.buy_and_hold(rows, 1000, 100, 0.004, 0.002)[-1],
                         validation.buy_and_hold(rows, 1000, 100, 0.004, 0)[-1])
 
+    def test_buy_and_hold_exit_uses_final_open(self):
+        rows = [[0, 100, 100, 100, 100, 1], [validation.MS_PER_HOUR, 110, 150, 100, 145, 1]]
+        equity = validation.buy_and_hold(rows, 1000, 100, 0, 0)
+        self.assertEqual(equity[-1], 1010)
+
     def test_holm_and_bootstrap(self):
         comparisons = {name: {"p_one_sided": p} for name, p in zip("abc", (0.01, 0.04, 0.05))}
         validation.holm(comparisons)

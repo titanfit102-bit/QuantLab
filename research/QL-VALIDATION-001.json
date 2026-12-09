@@ -15,7 +15,7 @@
   "bootstrap_seed": 521,
   "selection_rule": "Choose the strategy with the highest validation net return among the top three by training return. Apply the registered base cost scenario. Break ties by name.",
   "cash_benchmark": "€1000 idle, zero yield.",
-  "buy_and_hold_benchmark": "€100 BTC market exposure per fold plus €900 cash, with the same simulated costs.",
+  "buy_and_hold_benchmark": "€100 BTC market exposure per fold plus €900 cash, with the same simulated costs. Liquidation at the final candle open matches Freqtrade's forced exit.",
   "multiple_testing": "One-sided circular moving-block bootstrap of paired daily return differences for each fixed strategy versus cash and matched-exposure buy-and-hold. Apply Holm across all 18 comparisons.",
   "eligibility": "Exploratory 2026Q3 has already been evaluated. These results can diagnose model instability and cost sensitivity. No strategy is eligible for paper trading through this retrospective sample."
 }
