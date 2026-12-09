@@ -1,0 +1,36 @@
+name: QuantLab research handoff
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-loop.yml'
+      - 'scripts/research_loop.py'
+      - 'tests/test_research_loop.py'
+      - 'research/ledger.json'
+      - 'evidence/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quantlab-research-handoff
+  cancel-in-progress: true
+jobs:
+  review:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - name: Review verified evidence and propose one experiment
+        run: |
+          python3 -m scripts.research_loop --workspace "$RUNNER_TEMP/quantlab-agent"
+      - name: Retain agent handoff
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: quantlab-agent-handoff
+          path: ${{ runner.temp }}/quantlab-agent/agent-handoff.json
+          if-no-files-found: error
+          retention-days: 7

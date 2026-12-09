@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiments": {
+    "QL-BASELINE-001": {
+      "result": "evidence/QL-BASELINE-001.json",
+      "failed_workflow_runs": [
+        48407546589,
+        48408556096
+      ]
+    },
+    "QL-EXPLORATORY-001": {
+      "registration": "research/QL-EXPLORATORY-001.json",
+      "result": "evidence/QL-EXPLORATORY-001.json",
+      "failed_workflow_runs": [
+        48409907493
+      ]
+    },
+    "QL-VALIDATION-001": {
+      "registration": "research/QL-VALIDATION-001.json",
+      "result": "evidence/QL-VALIDATION-001.json",
+      "failed_workflow_runs": [
+        48410735132,
+        48410877494
+      ]
+    },
+    "QL-FREQAI-001": {
+      "registration": "research/QL-FREQAI-001.json",
+      "result": null,
+      "failed_workflow_runs": [
+        48411400838,
+        48411715665
+      ]
+    }
+  }
+}

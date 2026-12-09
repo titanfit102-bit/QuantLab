@@ -28,7 +28,7 @@ def model_config(plan, model, parameters):
             "include_timeframes": ["1h"],
             "include_corr_pairlist": [],
             "include_shifted_candles": 0,
-            "indicator_periods_candles": [],
+            "indicator_periods_candles": [48],
             "label_period_candles": plan["label_horizon_candles"],
         },
         "data_split_parameters": {"test_size": 0, "shuffle": False},

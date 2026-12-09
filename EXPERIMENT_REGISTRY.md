@@ -79,3 +79,7 @@ overlay or an untouched holdout. Models have no promotion rights.
   the matched classical replay. FreqAI's Kraken API history check stopped model training. The
   model runner now uses the documented backtesting override only when the verified, mounted
   archive covers the full training and test periods.
+
+- [Run 48411715665](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411715665) reached
+  FreqAI's startup calculation. It rejected the empty indicator-period list. The configuration
+  now declares the existing longest feature period of 48 candles.
