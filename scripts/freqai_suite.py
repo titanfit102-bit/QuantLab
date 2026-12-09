@@ -16,6 +16,8 @@ STRATEGY = "FreqAIBaseline"
 def model_config(plan, model, parameters):
     return {
         "enabled": True,
+        # This backtest supplies verified local archive candles instead of the Kraken API.
+        "override_exchange_checks": True,
         "identifier": model,
         "train_period_days": plan["training_days"],
         "backtest_period_days": plan["prediction_days"],
@@ -110,6 +112,9 @@ def run(plan_path, work):
     # Backtesting accepts an inclusive stop. FreqAI predictions use an exclusive stop.
     # This shared clipped input makes both final evaluated candles identical.
     limit = int(end_exclusive.timestamp() * 1000)
+    earliest_needed = since - timedelta(days=plan["training_days"], hours=72)
+    require(rows[0][0] <= int(earliest_needed.timestamp() * 1000)
+            and rows[-1][0] >= int(last.timestamp() * 1000), "Incomplete local FreqAI history")
     clipped = kraken_archive.json_bytes([row for row in rows if row[0] < limit])
     data = work / "comparison-data"
     data.mkdir()

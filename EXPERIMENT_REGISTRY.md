@@ -74,3 +74,8 @@ The runner checks each forecast timestamp, valid prediction coverage, completed 
 and the exported virtual trade fees. Comparison with natively simple rules uses the same market,
 clipped input, evaluation period and fee. This is retrospective work without an execution stress
 overlay or an untouched holdout. Models have no promotion rights.
+
+- [Run 48411400838](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411400838) passed
+  the matched classical replay. FreqAI's Kraken API history check stopped model training. The
+  model runner now uses the documented backtesting override only when the verified, mounted
+  archive covers the full training and test periods.
