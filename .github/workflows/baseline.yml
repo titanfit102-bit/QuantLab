@@ -1,0 +1,51 @@
+name: QuantLab baseline
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/baseline.yml'
+      - 'scripts/**'
+      - 'user_data/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quantlab-baseline
+  cancel-in-progress: true
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IMAGE: freqtradeorg/freqtrade:2026.10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate simulation-only configuration
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("user_data/config.json")
+          c = json.loads(p.read_text())
+          assert c["dry_run"] is True
+          assert c["trading_mode"] == "spot"
+          assert c["exchange"]["name"] == "kraken"
+          assert not c["exchange"]["key"] and not c["exchange"]["secret"]
+          assert c["exchange"]["pair_whitelist"] == ["BTC/EUR"]
+          assert not c["api_server"]["enabled"]
+          assert c["fee"] == 0.004
+          print("Simulation-only checks passed.")
+          PY
+          python -m py_compile scripts/fetch_kraken.py user_data/strategies/PublicBaseline.py
+      - name: Pull pinned Freqtrade release
+        run: |
+          docker pull "$IMAGE"
+          docker image inspect "$IMAGE" --format '{{json .RepoDigests}}'
+          docker run --rm "$IMAGE" --version
+      - name: Download and validate fixed historical market data
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/workspace" -w /workspace --entrypoint python "$IMAGE" scripts/fetch_kraken.py
+      - name: Run public baseline backtest
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/workspace" -w /workspace "$IMAGE" backtesting --config user_data/config.json --strategy PublicBaseline --timerange 20261120-20261207 --fee 0.004 --cache none --export none
