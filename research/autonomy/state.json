@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "experiments": [
+    {
+      "experiment_id": "QL-AUTO-001",
+      "family": "trend",
+      "fingerprint": "232b3db1439ddcae978df0caed44c2c0b3039808a7ced590d2b2251e0281a054",
+      "registration_sha256": "042b6d23cb0fe71ceda6970219baaf0f3eb68f00a643f558a447864f27400f84",
+      "attempts": [
+        {
+          "commit": "4bd54ca5af3cbfa5e77216e78f63b721b364615e",
+          "workflow_run": 48416168779,
+          "workflow_attempt": 1,
+          "owner": "48416168779-1",
+          "status": "running"
+        }
+      ],
+      "status": "running"
+    }
+  ],
+  "inbox": {}
+}

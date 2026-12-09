@@ -35,6 +35,11 @@
       "registration": "research/QL-CONFIRMATION-001.json",
       "result": null,
       "failed_workflow_runs": []
+    },
+    "QL-AUTO-001": {
+      "registration": "research/autonomy/QL-AUTO-001.json",
+      "result": null,
+      "failed_workflow_runs": []
     }
   }
 }

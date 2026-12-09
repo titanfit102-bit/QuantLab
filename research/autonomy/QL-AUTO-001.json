@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "family": "trend",
+  "focus": "bull",
+  "grid": [
+    {
+      "lookback": 60,
+      "threshold_bps": 20
+    },
+    {
+      "lookback": 60,
+      "threshold_bps": 40
+    },
+    {
+      "lookback": 72,
+      "threshold_bps": 20
+    },
+    {
+      "lookback": 72,
+      "threshold_bps": 40
+    },
+    {
+      "lookback": 84,
+      "threshold_bps": 20
+    },
+    {
+      "lookback": 84,
+      "threshold_bps": 40
+    }
+  ],
+  "hypothesis": "Test whether a trend rule with 60\u201384 hours of memory covers execution costs versus cash and matched buy-and-hold, with bull attribution.",
+  "experiment_id": "QL-AUTO-001",
+  "experiment_fingerprint": "232b3db1439ddcae978df0caed44c2c0b3039808a7ced590d2b2251e0281a054",
+  "source": {
+    "kind": "deterministic",
+    "validation_weak_regime": null,
+    "previous_family_runs": 0
+  },
+  "dataset_id": "b348e35ac861437411e0206720cc4146cf1e6f0a9f7b719eeb09df85b2ecde61",
+  "train": [
+    "2021-08-01",
+    "2023-01-01"
+  ],
+  "validation": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "test": [
+    "2024-07-01",
+    "2024-10-01"
+  ],
+  "costs_per_side": {
+    "fee": 0.004,
+    "half_spread": 0.0005,
+    "slippage": 0.0005
+  },
+  "inference_budget": 18
+}
