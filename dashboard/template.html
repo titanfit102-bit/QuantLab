@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantLab · Laboratori kërkimor</title>
+<style>
+:root{color-scheme:dark;--background:#111419;--surface:#191d25;--border:#2c3441;--ink:#f2f5f8;--muted:#aeb8c7;--lime:#d8f78a;--green:#9ddb9a;--red:#ffa39a;--blue:#b1c9ff;--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+.shell{max-width:1220px;margin:auto;padding:0 40px}
+header{border-bottom:1px solid var(--border)}
+header .shell{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px}
+.brand{font-weight:770;font-size:23px;text-decoration:none;letter-spacing:-.7px}
+.brand b{color:var(--lime)}
+nav{display:flex;gap:26px;flex-wrap:wrap}
+nav a,.repo{color:var(--muted);font-size:13px;text-decoration:none}
+nav a:hover,.repo:hover{color:var(--lime)}
+main{padding-top:48px!important;padding-bottom:70px!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.06em;line-height:1.04}
+h2{font-size:25px;letter-spacing:-.035em;margin-bottom:12px}
+h3{font-size:16px;letter-spacing:-.014em}
+.subtitle{margin-top:14px;color:var(--muted);max-width:730px}
+.section{margin-top:34px;scroll-margin-top:24px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.panel,.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.card{padding:18px}
+.card dt{color:var(--muted);font-size:12px;margin-bottom:7px}
+.card dd{margin:0;font:700 25px/1.1 ui-monospace,monospace;letter-spacing:-.045em}
+.value-green{color:var(--green)} .value-red{color:var(--red)}
+.panel{padding:20px;min-width:0}
+.columns{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.context{color:var(--muted);font-size:13px;margin:2px 0 16px}
+.chart{margin-top:19px}
+.chart-row{display:grid;grid-template-columns:minmax(108px,1fr) 1.65fr 62px;gap:8px;align-items:center;min-height:29px;font-size:13px}
+.chart-name{overflow-wrap:anywhere}
+.track{height:8px;position:relative;background:var(--background);border-radius:7px;overflow:hidden}
+.track::after{content:"";position:absolute;inset:0 auto 0 50%;width:1px;background:var(--muted);opacity:.5}
+.bar{position:absolute;height:100%;border-radius:7px}
+.bar.up{background:var(--green)} .bar.down{background:var(--red)}
+.number{font-family:ui-monospace,monospace;text-align:right;font-size:12px;white-space:nowrap}
+.key-values{list-style:none;padding:0;margin:0}
+.key-values li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--border);padding:11px 0}
+.key-values li:last-child{border:0}
+small,.muted{color:var(--muted)}
+.table-scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:560;font-size:12px}
+td{font-size:13px}
+th.num,td.num{text-align:right;font-family:ui-monospace,monospace}
+td:last-child{color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.status{color:var(--lime);font-size:13px;letter-spacing:.02em}
+details{border-top:1px solid var(--border);padding-top:12px;margin-top:14px}
+summary{cursor:pointer;color:var(--blue)}
+details ul{padding-left:20px;color:var(--muted)}
+footer{color:var(--muted);border-top:1px solid var(--border);padding:24px 0;font-size:13px}
+@media(max-width:850px){.shell{padding-left:22px;padding-right:22px}.columns{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:510px){header .shell{flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:10px}nav{width:100%;gap:16px;order:3}main{padding-top:32px!important}.shell{padding-left:14px;padding-right:14px}.panel,.card{padding:14px}.card dd{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="shell">
+<a class="brand" href="#overview">Quant<b>Lab</b></a>
+<nav aria-label="Navigimi"><a href="#research">Strategjitë</a><a href="#models">Modelet AI</a><a href="#paper">Simulimi</a><a href="#history">Historiku</a></nav>
+<a class="repo" href="https://github.com/titanfit102-bit/QuantLab">GitHub ↗</a>
+</div></header>
+<main class="shell" id="overview">
+<h1>Laboratori kërkimor</h1>
+<p class="subtitle">Eksperimente BTC/EUR, të dhëna historike Kraken dhe rezultate të verifikuara në GitHub.</p>
+<dl class="cards" id="headline"></dl>
+
+<section class="section" id="research">
+<h2>Strategjitë klasike</h2>
+<div class="columns">
+<div class="panel"><h3>Kthimi në dritaret walk-forward</h3><div class="context" id="validation-context"></div><div class="chart" id="chart"></div></div>
+<div class="panel"><h3>Krahasimi dhe risku</h3><ul class="key-values" id="risk"></ul><p class="context" id="risk-note"></p></div>
+</div>
+<div class="panel" style="margin-top:14px"><h3>Prova fillestare e nëntë strategjive</h3><p class="context" id="research-period"></p><div class="table-scroll"><table>
+<thead><tr><th>Strategjia</th><th class="num">Transaksione</th><th class="num">Kthimi</th><th class="num">Rënia maksimale</th><th>Vendimi</th></tr></thead><tbody id="research-rows"></tbody>
+</table></div></div>
+</section>
+<section class="section" id="models">
+<h2>Modelet AI</h2>
+<div class="panel"><p class="context" id="ai-note"></p><div class="table-scroll"><table>
+<thead><tr><th>Modeli</th><th class="num">Transaksione</th><th class="num">Kthimi</th><th class="num">Gabimi mesatar</th><th class="num">Gabimi i parashikimit zero</th></tr></thead><tbody id="model-rows"></tbody>
+</table></div></div>
+</section>
+
+<section class="section columns" id="paper">
+<div class="panel"><h2>Paper trading</h2><p class="status" id="paper-state"></p><p class="context">Hyrjet kërkojnë rezultat konfirmues dhe miratim të veçantë. Historiku i pozicioneve mbahet lokalisht.</p></div>
+<div class="panel"><h2>Gjendja e të dhënave</h2><ul class="key-values" id="datasets"></ul></div>
+</section>
+
+<section class="section" id="history">
+<h2>Historiku i eksperimenteve</h2>
+<div class="panel" id="experiment-log"></div>
+</section>
+</main>
+<footer><div class="shell">QuantLab · Backtesting dhe simulim</div></footer>
+<script id="snapshot" type="application/json">__QUANTLAB_DATA__</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("snapshot").textContent);
+const pct=new Intl.NumberFormat("sq-AL",{style:"percent",maximumFractionDigits:2});
+const count=new Intl.NumberFormat("sq-AL");
+const signed=v=>v>0?"+"+pct.format(v):pct.format(v);
+const id=x=>document.getElementById(x);
+function add(host,tag,value,clazz){
+  const node=document.createElement(tag);
+  if(value!==undefined)node.textContent=value;
+  if(clazz)node.className=clazz;
+  host.append(node);return node;
+}
+function item(host,label,value){
+  const row=add(host,"li");add(row,"span",label);add(row,"strong",value);
+}
+function row(host,values){
+  const tr=add(host,"tr");
+  for(const [index,value] of values.entries())add(tr,"td",value,index>0&&index<4?"num":"");
+}
+const v=d.validation;
+const returns=v.fixed_rule_and_benchmark_test_returns;
+const labels={cash:"Cash",buy_hold:"Buy and Hold"};
+const minHolm=Math.min(...Object.values(v.paired_daily_bootstrap).map(item=>item.p_holm));
+const kpis=[
+  ["Strategji të testuara",count.format(Object.keys(d.exploratory.strategies).length)],
+  ["Modele AI",count.format(Object.keys(d.ai.models).length)],
+  ["Kthimi walk-forward",signed(v.walk_forward_selected_return),v.walk_forward_selected_return<0?"value-red":"value-green"],
+  ["Kandidatë për simulim",count.format(v.paper_candidates.length)]
+];
+for(const [label,value,color] of kpis){
+  const tile=add(id("headline"),"div",undefined,"card");
+  add(tile,"dt",label);add(tile,"dd",value,color);
+}
+id("validation-context").textContent=v.nonoverlapping_test_days+" ditë prove në dritare të ndara. Kostoja bazë përfshin komision, spread dhe slippage të simuluar.";
+const scale=Math.max(...Object.values(returns).map(Math.abs))||1;
+for(const [name,value] of Object.entries(returns).sort((a,b)=>b[1]-a[1])){
+  const entry=add(id("chart"),"div",undefined,"chart-row");
+  add(entry,"span",labels[name]||name,"chart-name");
+  const track=add(entry,"span",undefined,"track");
+  track.setAttribute("aria-hidden","true");
+  const bar=add(track,"span",undefined,"bar "+(value<0?"down":"up"));
+  const extent=Math.abs(value)*50/scale;
+  bar.style.width=extent+"%";
+  bar.style.left=(value<0?50-extent:50)+"%";
+  add(entry,"strong",signed(value),"number");
+}
+item(id("risk"),"Cash",signed(returns.cash));
+item(id("risk"),"Buy and Hold me ekspozim të barabartë",signed(returns.buy_hold));
+item(id("risk"),"Vlera p më e vogël pas Holm",minHolm.toFixed(3));
+item(id("risk"),"Rënia maksimale e provës bazë",pct.format(d.baseline.metrics.max_drawdown_account));
+id("risk-note").textContent="Mostra është retrospektive. Konfirmimi kërkon të dhëna të papërdorura.";
+id("research-period").textContent=d.exploratory.start_utc.slice(0,10)+" – "+d.exploratory.last_candle_utc.slice(0,10)+" UTC · "+pct.format(d.exploratory.fee_per_side)+" për anë.";
+for(const [name,data] of Object.entries(d.exploratory.strategies).sort((a,b)=>b[1].net_return-a[1].net_return)){
+  row(id("research-rows"),[name,count.format(data.trades),signed(data.net_return),pct.format(data.max_account_drawdown),"Pa kualifikim"]);
+}
+id("ai-note").textContent="Krahasim retrospektiv. Diferenca mes modelit më të mirë dhe strategjisë klasike më të mirë ishte "+signed(d.ai.best_model_minus_best_classical_return)+".";
+for(const [name,data] of Object.entries(d.ai.models)){
+  row(id("model-rows"),[name,count.format(data.trades),signed(data.net_return),pct.format(data.forecast.forecast_mae),pct.format(data.forecast.zero_forecast_mae)]);
+}
+id("paper-state").textContent=d.approvals===0?"Asnjë hapje e autorizuar":count.format(d.approvals)+" autorizime të regjistruara";
+for(const manifest of d.datasets)item(id("datasets"),manifest.quarter+" · "+manifest.pair,count.format(manifest.candles)+" qirinj");
+for(const [name,experiment] of Object.entries(d.ledger.evidence)){
+  const section=add(id("experiment-log"),"div");
+  const title=add(section,"h3",name);
+  if(experiment.run_url){
+    const link=add(title,"a"," · Ekzekutimi");link.href=experiment.run_url;
+  }
+  add(section,"p",experiment.state==="verified_report"?"Rezultat i verifikuar":"Në pritje","context");
+  if(experiment.failed_run_urls.length){
+    const details=add(section,"details");
+    add(details,"summary","Dështime teknike ("+experiment.failed_run_urls.length+")");
+    const list=add(details,"ul");
+    for(const url of experiment.failed_run_urls){const anchor=add(add(list,"li"),"a","Shih ekzekutimin "+url.split("/").at(-1));anchor.href=url;}
+  }
+  section.style.marginBottom="18px";
+}
+</script>
+</body>
+</html>

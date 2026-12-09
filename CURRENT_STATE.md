@@ -69,4 +69,16 @@ confirmatory result and specific user approval. The approvals list is empty. The
 quote path was tested against Kraken and the guards and accounting were tested with temporary
 fixtures. No real-data virtual positions were opened.
 
-Phases 08 through 10 are pending.
+## Phase 08 dashboard
+
+The offline dashboard builds from committed results and is also bundled by the health workflow.
+It covers model and strategy comparisons, risk, data status, technical failures and paper
+eligibility. The public bundle never reads the private SQLite ledger.
+
+## Phase 09 operations
+
+The health workflow is configured to run weekly as well as on relevant pushes and manual
+dispatch. It uses standard public runners, read-only permissions, bounded time and seven-day
+artifact retention. Scheduled execution follows GitHub availability and the repository's activity.
+
+Phase 10 audit is pending.
