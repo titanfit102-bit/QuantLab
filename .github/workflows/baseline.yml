@@ -14,12 +14,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   baseline:
-    runs-on: ubuntu-latest
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       IMAGE: freqtradeorg/freqtrade@sha256:0cc4b6dc9b16e0516d27efae1765e925da7d6aea5c8f3c3825930ffe3098d7c7
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Validate simulation-only configuration
@@ -45,7 +46,37 @@ jobs:
           docker run --rm "$IMAGE" --version
       - name: Download and validate fixed historical market data
         run: |
-          python scripts/fetch_kraken.py
+          set -o pipefail
+          python scripts/fetch_kraken.py | tee "$RUNNER_TEMP/quantlab-dataset.json"
       - name: Run public baseline backtest
         run: |
-          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/workspace" -w /workspace "$IMAGE" backtesting --config user_data/config.json --strategy PublicBaseline --timerange 20261120-20261207 --fee 0.004 --data-format-ohlcv json --cache none --export none
+          results="$RUNNER_TEMP/quantlab-baseline"
+          install -d -m 0777 "$results"
+          docker run --rm --cap-drop=ALL --security-opt=no-new-privileges \
+            -v "$PWD/user_data:/inputs:ro" -v "$results:/results" "$IMAGE" \
+            backtesting --config /inputs/config.json --strategy-path /inputs/strategies \
+            --datadir /inputs/data/kraken --strategy PublicBaseline \
+            --timerange 20261120-20261207 --fee 0.004 --data-format-ohlcv json \
+            --cache none --export trades --backtest-directory /results
+      - name: Verify and report exported backtest
+        run: |
+          set -o pipefail
+          results="$RUNNER_TEMP/quantlab-baseline"
+          python scripts/verify_baseline.py "$results" "$RUNNER_TEMP/quantlab-dataset.json" \
+            | tee "$results/verified-result.json"
+          cp "$RUNNER_TEMP/quantlab-dataset.json" "$results/dataset.json"
+          {
+            echo '### Verified baseline'
+            echo '```json'
+            cat "$results/verified-result.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain verified result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: quantlab-baseline-evidence
+          path: |
+            ${{ runner.temp }}/quantlab-baseline/*.json
+            ${{ runner.temp }}/quantlab-baseline/*.zip
+          if-no-files-found: error
+          retention-days: 7
