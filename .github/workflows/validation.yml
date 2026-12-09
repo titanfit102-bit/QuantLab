@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/validation.yml'
       - 'scripts/scientific_validation.py'
+      - 'scripts/research_suite.py'
       - 'scripts/check_lookahead.py'
       - 'tests/test_scientific_validation.py'
       - 'research/QL-VALIDATION-001.json'

@@ -28,15 +28,17 @@ def read_export(results):
     return archive, summaries
 
 
+def window_bounds(experiment):
+    start = datetime.fromisoformat(experiment["start_date_utc"]).replace(tzinfo=timezone.utc)
+    end_exclusive = datetime.fromisoformat(experiment["end_date_exclusive_utc"]).replace(tzinfo=timezone.utc)
+    return start, end_exclusive - timedelta(hours=1)
+
+
 def verify(results, experiment, dataset):
     archive, summaries = read_export(results)
     require(summaries.keys() == experiment["strategies"].keys(), "Unexpected strategy set")
 
-    def utc(date):
-        return datetime.fromisoformat(date).replace(tzinfo=timezone.utc)
-
-    start = utc(experiment["start_date_utc"])
-    last = utc(experiment["end_date_exclusive_utc"]) - timedelta(hours=1)
+    start, last = window_bounds(experiment)
     first_ms, last_ms = (int(moment.timestamp() * 1000) for moment in (start, last))
     report = {}
     for name, stats in summaries.items():
@@ -99,8 +101,8 @@ def prepare(experiment, workspace):
 def run_window(experiment, dataset, data, results, log=None):
     results.mkdir(parents=True)
     results.chmod(0o777)
-    start = experiment["start_date_utc"].replace("-", "")
-    end = experiment["end_date_exclusive_utc"].replace("-", "")
+    start, last = window_bounds(experiment)
+    timerange = f"{start:%Y%m%dT%H%M}-{last:%Y%m%dT%H%M}"
     subprocess.run(
         [
             "docker", "run", "--rm", "--cap-drop=ALL", "--security-opt=no-new-privileges",
@@ -108,7 +110,7 @@ def run_window(experiment, dataset, data, results, log=None):
             "-v", f"{data.resolve()}:/data:ro",
             "-v", f"{results.resolve()}:/results", IMAGE,
             "backtesting", "--config", "/inputs/config.json", "--strategy-path", "/inputs/strategies",
-            "--datadir", "/data", "--timerange", f"{start}-{end}",
+            "--datadir", "/data", "--timerange", timerange,
             "--fee", str(experiment["fee_per_side"]), "--data-format-ohlcv", "json",
             "--cache", "none", "--export", "trades", "--backtest-directory", "/results",
             "--strategy-list", *experiment["strategies"],

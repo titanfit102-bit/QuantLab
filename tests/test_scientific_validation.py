@@ -19,6 +19,12 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validation.windows({**plan, "folds": 4}, registration)
 
+    def test_backtest_last_candle_precedes_exclusive_end(self):
+        registration = {"start_date_utc": "2026-07-04", "end_date_exclusive_utc": "2026-08-01"}
+        start, last = validation.research_suite.window_bounds(registration)
+        self.assertEqual(start.isoformat(), "2026-07-04T00:00:00+00:00")
+        self.assertEqual(last.isoformat(), "2026-07-31T23:00:00+00:00")
+
     def test_cash_returns_zero_with_undefined_ratios(self):
         result, daily = validation.metrics([1000] * 48, 1000)
         self.assertEqual(result["net_return"], 0)
