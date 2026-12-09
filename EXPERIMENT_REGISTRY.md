@@ -83,3 +83,10 @@ overlay or an untouched holdout. Models have no promotion rights.
 - [Run 48411715665](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411715665) reached
   FreqAI's startup calculation. It rejected the empty indicator-period list. The configuration
   now declares the existing longest feature period of 48 candles.
+
+- [Run 48412015490](https://github.com/titanfit102-bit/QuantLab/actions/runs/48412015490) passed.
+  All five forecasts had higher MAE than a zero-return forecast. Ridge recorded zero trades and
+  the remaining four models had negative returns. The strongest classical replay was +1.6634%.
+  [Durable metrics](evidence/QL-FREQAI-001.json) include forecast coverage and matched strategy
+  results. The [artifact](https://github.com/titanfit102-bit/QuantLab/actions/runs/48412015490/artifacts/16339075708)
+  expires on 2026-12-16.

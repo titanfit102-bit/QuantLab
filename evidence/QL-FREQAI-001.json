@@ -1,0 +1,219 @@
+{
+  "workflow_run": 48412015490,
+  "commit": "831b9c7a931fed71c50cd58e84143731d0ce34f6",
+  "experiment_id": "QL-FREQAI-001",
+  "classification": "retrospective",
+  "source_dataset_id": "3797937d89a53474bd28c6e7a570f49eab84129c6cccc200e1617760e9665fd3",
+  "source_ohlcv_sha256": "d8386d9279402eeb6104eec3eed5626595bf204fe222b3999a1f38dda515d9b9",
+  "comparison_ohlcv_sha256": "fc58bab2081f344dab252e88c774af1baa5f6b5880903316fe2eb4a0fe18b104",
+  "start_utc": "2026-08-01T00:00:00+00:00",
+  "end_exclusive_utc": "2026-09-26T00:00:00+00:00",
+  "fee_per_side": 0.004,
+  "best_model_minus_best_classical_return": -0.016634032620000003,
+  "classical": {
+    "PublicBaseline": {
+      "trades": 21,
+      "pnl_eur": -0.6173281600000007,
+      "net_return": -0.0006173281599999996,
+      "max_account_drawdown": 0.010874640429999999,
+      "profit_factor": 0.9716251778283738,
+      "expectancy_eur": -0.02939657904761908,
+      "win_rate": 0.2857142857142857
+    },
+    "Momentum24": {
+      "trades": 11,
+      "pnl_eur": 6.76345427,
+      "net_return": 0.006763454269999998,
+      "max_account_drawdown": 0.006867022594138192,
+      "profit_factor": 1.6054713464313881,
+      "expectancy_eur": 0.6148594790909091,
+      "win_rate": 0.36363636363636365
+    },
+    "RangeReversion": {
+      "trades": 4,
+      "pnl_eur": -0.70485183,
+      "net_return": -0.00070485183,
+      "max_account_drawdown": 0.0007048518300000523,
+      "profit_factor": 0.4308061634056013,
+      "expectancy_eur": -0.1762129575,
+      "win_rate": 0.25
+    },
+    "EmaTrend": {
+      "trades": 6,
+      "pnl_eur": 16.634032620000003,
+      "net_return": 0.016634032620000003,
+      "max_account_drawdown": 0.00885628430888002,
+      "profit_factor": 2.7261943997820226,
+      "expectancy_eur": 2.7723387700000006,
+      "win_rate": 0.3333333333333333
+    },
+    "DonchianBreakout": {
+      "trades": 19,
+      "pnl_eur": 6.2981367399999995,
+      "net_return": 0.006298136740000001,
+      "max_account_drawdown": 0.011657411796885021,
+      "profit_factor": 1.344147988972868,
+      "expectancy_eur": 0.33148088105263157,
+      "win_rate": 0.3157894736842105
+    },
+    "RsiRecovery": {
+      "trades": 8,
+      "pnl_eur": -2.40945029,
+      "net_return": -0.0024094502900000006,
+      "max_account_drawdown": 0.0024677094975478985,
+      "profit_factor": 0.16163731230248357,
+      "expectancy_eur": -0.30118128625,
+      "win_rate": 0.25
+    },
+    "MacdCross": {
+      "trades": 59,
+      "pnl_eur": -27.21183121,
+      "net_return": -0.02721183121,
+      "max_account_drawdown": 0.03128725899999995,
+      "profit_factor": 0.49024751501643343,
+      "expectancy_eur": -0.4612174781355932,
+      "win_rate": 0.1864406779661017
+    },
+    "VolatilityExpansion": {
+      "trades": 19,
+      "pnl_eur": 6.3896745899999985,
+      "net_return": 0.006389674590000001,
+      "max_account_drawdown": 0.007160172379999949,
+      "profit_factor": 1.4672332467609137,
+      "expectancy_eur": 0.33629866263157887,
+      "win_rate": 0.3157894736842105
+    },
+    "ReturnShock": {
+      "trades": 22,
+      "pnl_eur": -12.21037411,
+      "net_return": -0.01221037411,
+      "max_account_drawdown": 0.012210374109999976,
+      "profit_factor": 0.0762863030620437,
+      "expectancy_eur": -0.555017005,
+      "win_rate": 0.09090909090909091
+    }
+  },
+  "models": {
+    "QuantLabRidge": {
+      "trades": 0,
+      "pnl_eur": 0,
+      "net_return": 0,
+      "max_account_drawdown": 0,
+      "profit_factor": null,
+      "expectancy_eur": null,
+      "win_rate": null,
+      "forecast": {
+        "training_windows": 4,
+        "prediction_rows": 1344,
+        "forecast_observations": 1341,
+        "coverage_by_window": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "forecast_mae": 0.0042733700145089005,
+        "zero_forecast_mae": 0.004219209884443096,
+        "directional_accuracy": 0.5384041759880686
+      },
+      "export_sha256": "3bf89a05b58c64997fca9ef0f4d2c2134469008292270298053bc03c2e36ed37"
+    },
+    "QuantLabRandomForest": {
+      "trades": 3,
+      "pnl_eur": -3.99651491,
+      "net_return": -0.00399651491,
+      "max_account_drawdown": 0.0039965149099999734,
+      "profit_factor": 0,
+      "expectancy_eur": -1.3321716366666667,
+      "win_rate": 0,
+      "forecast": {
+        "training_windows": 4,
+        "prediction_rows": 1344,
+        "forecast_observations": 1341,
+        "coverage_by_window": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "forecast_mae": 0.004292280519872186,
+        "zero_forecast_mae": 0.004219209884443096,
+        "directional_accuracy": 0.5182699478001491
+      },
+      "export_sha256": "4e57f14c6adbfa1385d0500ee04c774f25a5e27eb6e21642ddaf40f7e2a9b0f0"
+    },
+    "QuantLabGradientBoosting": {
+      "trades": 5,
+      "pnl_eur": -7.25990466,
+      "net_return": -0.007259904659999999,
+      "max_account_drawdown": 0.007259904659999961,
+      "profit_factor": 0,
+      "expectancy_eur": -1.4519809320000001,
+      "win_rate": 0,
+      "forecast": {
+        "training_windows": 4,
+        "prediction_rows": 1344,
+        "forecast_observations": 1341,
+        "coverage_by_window": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "forecast_mae": 0.004327458096507631,
+        "zero_forecast_mae": 0.004219209884443096,
+        "directional_accuracy": 0.5272184936614467
+      },
+      "export_sha256": "10159a0e1f12e1e71e099bc3d3024309dd0adc6f03ef559276a1f5bfd01ce517"
+    },
+    "LightGBMRegressor": {
+      "trades": 4,
+      "pnl_eur": -4.75233505,
+      "net_return": -0.00475233505,
+      "max_account_drawdown": 0.004752335050000056,
+      "profit_factor": 0,
+      "expectancy_eur": -1.1880837625,
+      "win_rate": 0,
+      "forecast": {
+        "training_windows": 4,
+        "prediction_rows": 1344,
+        "forecast_observations": 1341,
+        "coverage_by_window": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "forecast_mae": 0.004401276064099427,
+        "zero_forecast_mae": 0.004219209884443096,
+        "directional_accuracy": 0.5242356450410142
+      },
+      "export_sha256": "2c1b30570b95f5c184f06793861c6e4d57b61e057106a6787e0ba79230e25d64"
+    },
+    "XGBoostRegressor": {
+      "trades": 4,
+      "pnl_eur": -4.72248834,
+      "net_return": -0.00472248834,
+      "max_account_drawdown": 0.004722488340000041,
+      "profit_factor": 0,
+      "expectancy_eur": -1.180622085,
+      "win_rate": 0,
+      "forecast": {
+        "training_windows": 4,
+        "prediction_rows": 1344,
+        "forecast_observations": 1341,
+        "coverage_by_window": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "forecast_mae": 0.004356014977606179,
+        "zero_forecast_mae": 0.004219209884443096,
+        "directional_accuracy": 0.5331841909023117
+      },
+      "export_sha256": "a9bbfcf6c7f5a0a3899c7e2ef5fcd4d0d7096f93ae9b43eba512f618f1055cd1"
+    }
+  },
+  "paper_candidates": []
+}

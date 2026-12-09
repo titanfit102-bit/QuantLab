@@ -47,4 +47,26 @@ returned +3.0209% and cash 0%. No comparison passed Holm-adjusted significance. 
 are retrospective. An untouched confirmatory sample and empirically calibrated execution model
 remain pending. See the [durable evidence](evidence/QL-VALIDATION-001.json).
 
-Phase 05 is in its first verification run. Phases 06 through 10 are pending.
+## Phase 05 verified for retrospective research
+
+[Actions run 48412015490](https://github.com/titanfit102-bit/QuantLab/actions/runs/48412015490)
+completed 20 rolling training windows across five FreqAI models. All five produced worse forecast
+MAE than a zero-return forecast. Ridge made no trades. The remaining four model strategies lost
+money after the fixed fee. The strongest classical replay was +1.6634%. The
+[matched report](evidence/QL-FREQAI-001.json) is retrospective.
+
+## Phase 06 verified
+
+[Actions run 48412015185](https://github.com/titanfit102-bit/QuantLab/actions/runs/48412015185)
+generated a public research handoff with provenance, experiment failures and one bounded next
+proposal. The existing ChatGPT agent can read the handoff. No second ChatGPT automation exists
+from this work.
+
+## Phase 07 implementation
+
+The local SQLite simulator accepts public Kraken quotes and guards openings with a pinned
+confirmatory result and specific user approval. The approvals list is empty. The local
+quote path was tested against Kraken and the guards and accounting were tested with temporary
+fixtures. No real-data virtual positions were opened.
+
+Phases 08 through 10 are pending.

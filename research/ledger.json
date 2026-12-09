@@ -25,7 +25,7 @@
     },
     "QL-FREQAI-001": {
       "registration": "research/QL-FREQAI-001.json",
-      "result": null,
+      "result": "evidence/QL-FREQAI-001.json",
       "failed_workflow_runs": [
         48411400838,
         48411715665
