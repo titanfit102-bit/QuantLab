@@ -1,0 +1,27 @@
+{
+  "experiment_id": "QL-EXPLORATORY-001",
+  "classification": "exploratory",
+  "hypothesis": "Nine prespecified rules can run on a common hourly Kraken sample and yield comparable exploratory reports.",
+  "dataset_manifest": "evidence/kraken-2026Q3.json",
+  "pair": "BTC/EUR",
+  "start_date_utc": "2026-07-04",
+  "end_date_exclusive_utc": "2026-10-01",
+  "fee_per_side": 0.004,
+  "wallet_eur": 1000,
+  "stake_eur": 100,
+  "extra_spread": null,
+  "extra_slippage": null,
+  "strategies": {
+    "PublicBaseline": "Long 12/48 SMA upward crossover. Exit downward crossover. 6% ROI target and 3% stop-loss.",
+    "Momentum24": "Long on entry into 24-hour return above +2%. Exit on return at or below zero.",
+    "RangeReversion": "Long when close falls below 99.5% of the prior 24-hour low. Exit at or above the prior 24-hour midrange.",
+    "EmaTrend": "Long on entry into EMA24 > EMA72 and ADX14 >= 25. Exit when EMA24 <= EMA72.",
+    "DonchianBreakout": "Long above prior 24-hour high. Exit below prior 12-hour low.",
+    "RsiRecovery": "Long on RSI14 upward crossover of 30. Exit when RSI14 >= 55.",
+    "MacdCross": "Long on MACD 12/26/9 upward signal crossover. Exit on downward crossover.",
+    "VolatilityExpansion": "Long on entry into a state with the latest close above the prior close plus 1.5 times lagged ATR14 and ATR14 above the prior ATR14 average of 24 candles. Exit below EMA12.",
+    "ReturnShock": "Long when the current log return is at least 2.5 standard deviations below the mean of the prior 48 log returns. Exit at or above EMA12."
+  },
+  "common_risk": "Long-only spot. Max one EUR 100 simulated stake. All rules except PublicBaseline use 5% stop-loss and no ROI exit.",
+  "criteria": "All expected names export results on exactly the registered period using the registered dataset and fee. Report empty or losing strategies as observed. No promotion or optimization."
+}

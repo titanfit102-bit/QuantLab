@@ -23,3 +23,10 @@ public moving-average strategy and export a result with an auditable fee and dat
   expires on 2026-12-16.
 - Scientific scope: engineering baseline. Out-of-sample, benchmark, uncertainty and separate
   spread and slippage models are pending.
+
+## QL-EXPLORATORY-001
+
+[Preregistration and rule parameters](research/QL-EXPLORATORY-001.json). The common dataset is
+the published [Kraken 2026Q3 version](evidence/kraken-2026Q3.json). This engineering experiment
+compares implementation behavior over one exploratory window. Scientific qualification and
+automatic promotion are outside its scope.
