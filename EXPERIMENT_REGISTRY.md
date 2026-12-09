@@ -54,6 +54,16 @@ these scenario assumptions. The bootstrap inference is exploratory and limited b
 - [Run 48410735132](https://github.com/titanfit102-bit/QuantLab/actions/runs/48410735132) failed
   before the checks because the Python diagnostic's mount path shadowed Freqtrade's package.
 
+- [Run 48410877494](https://github.com/titanfit102-bit/QuantLab/actions/runs/48410877494) passed
+  all point-in-time checks. The export verifier rejected the first date range because Freqtrade
+  included the 00:00 candle at the nominal exclusive end. The runner now explicitly passes the
+  last eligible hourly candle.
+- [Run 48411085882](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411085882) passed.
+  The [durable result](evidence/QL-VALIDATION-001.json) records 42 test days, −0.4829% for the
+  selected walk-forward portfolio, +3.0209% for matched-exposure buy-and-hold, zero for cash,
+  and no adjusted significance. The [full archive](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411085882/artifacts/16338640845)
+  includes all execution-cost scenarios and expires on 2026-12-16.
+
 ## QL-FREQAI-001
 
 [Preregistration](research/QL-FREQAI-001.json). Five CPU-only regressors forecast the

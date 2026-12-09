@@ -1,0 +1,284 @@
+{
+  "workflow_run": 48411085882,
+  "commit": "0077dc73847f681df444c68eecb9df1d95971213",
+  "experiment_id": "QL-VALIDATION-001",
+  "classification": "retrospective",
+  "dataset_id": "3797937d89a53474bd28c6e7a570f49eab84129c6cccc200e1617760e9665fd3",
+  "prefix_checks": [
+    "PublicBaseline: 153 prefix comparisons passed",
+    "Momentum24: 1043 prefix comparisons passed",
+    "RangeReversion: 1263 prefix comparisons passed",
+    "EmaTrend: 1000 prefix comparisons passed",
+    "DonchianBreakout: 308 prefix comparisons passed",
+    "RsiRecovery: 937 prefix comparisons passed",
+    "MacdCross: 249 prefix comparisons passed",
+    "VolatilityExpansion: 1076 prefix comparisons passed",
+    "ReturnShock: 1285 prefix comparisons passed"
+  ],
+  "unique_window_exports": {
+    "2026-07-04/2026-08-01": "c251d7e803617a6fbbc165f9804bd97d0b031ff5491e74eb4e3283b61cc1b7e1",
+    "2026-08-01/2026-08-15": "d09cbc44bf7044be82289475f1b622e2ac9bd74819374e52eebba7eb8bb379db",
+    "2026-08-15/2026-08-29": "581adc155c13ef5f88bf4258464e63b3328a53d152650b4b21ffa3d0180bb61c",
+    "2026-07-18/2026-08-15": "7176161f5a8e2c8d180d1671126b2637e0505b08fd9d8b8b8be7ef89c9c824b6",
+    "2026-08-29/2026-09-12": "768fb9259f94d0820e9c6a4d6980a204972c35063cf4f3fbb7360d732e336890",
+    "2026-08-01/2026-08-29": "117b95c0c147cead1cecac096cc92e181ae7194e1c149dd5e92833afe4102996",
+    "2026-09-12/2026-09-26": "2668dd416f198a4bdc0630d03a58530033a1bf20c876c869c8868105a7e3e670"
+  },
+  "nonoverlapping_test_days": 42,
+  "walk_forward_selected_return": -0.004829465186694248,
+  "fixed_rule_and_benchmark_test_returns": {
+    "PublicBaseline": 0.003025915821476488,
+    "Momentum24": 0.005693967130284028,
+    "RangeReversion": -0.0019266701535886055,
+    "EmaTrend": 0.01616259495523087,
+    "DonchianBreakout": 0.007842765479284086,
+    "RsiRecovery": -0.0019897783853485285,
+    "MacdCross": -0.014775657320979296,
+    "VolatilityExpansion": 0.009382630502853262,
+    "ReturnShock": -0.01027556087133319,
+    "cash": 0,
+    "buy_hold": 0.030208523023623535
+  },
+  "paired_daily_bootstrap": {
+    "PublicBaseline_vs_cash": {
+      "mean_daily_excess": 0.00007351842042047085,
+      "ci_95_unadjusted": [
+        -0.0004717571763587939,
+        0.0007234309000920628
+      ],
+      "p_one_sided": 0.3933033483258371,
+      "p_holm": 1
+    },
+    "PublicBaseline_vs_buy_hold": {
+      "mean_daily_excess": -0.0006387806812799612,
+      "ci_95_unadjusted": [
+        -0.0012714102783374186,
+        -0.00020685358456573865
+      ],
+      "p_one_sided": 0.9760119940029985,
+      "p_holm": 1
+    },
+    "Momentum24_vs_cash": {
+      "mean_daily_excess": 0.00013683111132505892,
+      "ci_95_unadjusted": [
+        -0.0003478011074906349,
+        0.0007578677240268881
+      ],
+      "p_one_sided": 0.2933533233383308,
+      "p_holm": 1
+    },
+    "Momentum24_vs_buy_hold": {
+      "mean_daily_excess": -0.0005754679903753732,
+      "ci_95_unadjusted": [
+        -0.0010394372508586171,
+        -0.00014701328836805967
+      ],
+      "p_one_sided": 0.9930034982508745,
+      "p_holm": 1
+    },
+    "RangeReversion_vs_cash": {
+      "mean_daily_excess": -0.000045850518673631215,
+      "ci_95_unadjusted": [
+        -0.000107041574638462,
+        0.000015421259802345893
+      ],
+      "p_one_sided": 0.9380309845077461,
+      "p_holm": 1
+    },
+    "RangeReversion_vs_buy_hold": {
+      "mean_daily_excess": -0.0007581496203740633,
+      "ci_95_unadjusted": [
+        -0.001718521040845033,
+        0.000027577869820695157
+      ],
+      "p_one_sided": 0.9460269865067467,
+      "p_holm": 1
+    },
+    "EmaTrend_vs_cash": {
+      "mean_daily_excess": 0.0003846726365793355,
+      "ci_95_unadjusted": [
+        -0.000404330316128814,
+        0.0013440631140429191
+      ],
+      "p_one_sided": 0.19990004997501248,
+      "p_holm": 1
+    },
+    "EmaTrend_vs_buy_hold": {
+      "mean_daily_excess": -0.00032762646512109656,
+      "ci_95_unadjusted": [
+        -0.0006557084225078444,
+        0.000017066278755526043
+      ],
+      "p_one_sided": 0.974512743628186,
+      "p_holm": 1
+    },
+    "DonchianBreakout_vs_cash": {
+      "mean_daily_excess": 0.00018860165029744276,
+      "ci_95_unadjusted": [
+        -0.0005687836832633545,
+        0.0010523563480741571
+      ],
+      "p_one_sided": 0.31334332833583206,
+      "p_holm": 1
+    },
+    "DonchianBreakout_vs_buy_hold": {
+      "mean_daily_excess": -0.0005236974514029893,
+      "ci_95_unadjusted": [
+        -0.0007353018789555145,
+        -0.00033434371402716955
+      ],
+      "p_one_sided": 1,
+      "p_holm": 1
+    },
+    "RsiRecovery_vs_cash": {
+      "mean_daily_excess": -0.000047241860951034786,
+      "ci_95_unadjusted": [
+        -0.00013328118368174274,
+        0.00002689188173185134
+      ],
+      "p_one_sided": 0.8810594702648675,
+      "p_holm": 1
+    },
+    "RsiRecovery_vs_buy_hold": {
+      "mean_daily_excess": -0.0007595409626514669,
+      "ci_95_unadjusted": [
+        -0.0017083791190275319,
+        0.00003511710494206547
+      ],
+      "p_one_sided": 0.9435282358820589,
+      "p_holm": 1
+    },
+    "MacdCross_vs_cash": {
+      "mean_daily_excess": -0.00035182559898127864,
+      "ci_95_unadjusted": [
+        -0.0010191549035006272,
+        0.0003718699828390015
+      ],
+      "p_one_sided": 0.8245877061469266,
+      "p_holm": 1
+    },
+    "MacdCross_vs_buy_hold": {
+      "mean_daily_excess": -0.0010641247006817106,
+      "ci_95_unadjusted": [
+        -0.0014852570470147801,
+        -0.0007003133590427849
+      ],
+      "p_one_sided": 1,
+      "p_holm": 1
+    },
+    "VolatilityExpansion_vs_cash": {
+      "mean_daily_excess": 0.00022389736617040818,
+      "ci_95_unadjusted": [
+        -0.00024879374478114526,
+        0.0009763492292696066
+      ],
+      "p_one_sided": 0.24237881059470265,
+      "p_holm": 1
+    },
+    "VolatilityExpansion_vs_buy_hold": {
+      "mean_daily_excess": -0.0004884017355300239,
+      "ci_95_unadjusted": [
+        -0.0009504659945387538,
+        -0.00004586973846870943
+      ],
+      "p_one_sided": 0.9810094952523738,
+      "p_holm": 1
+    },
+    "ReturnShock_vs_cash": {
+      "mean_daily_excess": -0.0002457501034820876,
+      "ci_95_unadjusted": [
+        -0.00040344625176830506,
+        -0.00010236737528178716
+      ],
+      "p_one_sided": 1,
+      "p_holm": 1
+    },
+    "ReturnShock_vs_buy_hold": {
+      "mean_daily_excess": -0.0009580492051825196,
+      "ci_95_unadjusted": [
+        -0.001813457725198631,
+        -0.00024599484481218915
+      ],
+      "p_one_sided": 0.9830084957521239,
+      "p_holm": 1
+    }
+  },
+  "paper_candidates": [],
+  "folds": [
+    {
+      "fold": 1,
+      "train": [
+        "2026-07-04",
+        "2026-08-01"
+      ],
+      "validation": [
+        "2026-08-01",
+        "2026-08-15"
+      ],
+      "test": [
+        "2026-08-15",
+        "2026-08-29"
+      ],
+      "selected": "RangeReversion",
+      "training_shortlist": [
+        "RsiRecovery",
+        "RangeReversion",
+        "ReturnShock"
+      ],
+      "train_net_return": -0.0011945739093019991,
+      "validation_net_return": 0,
+      "test_net_return": -0.0010367476829714617,
+      "test_minus_validation_net_return": -0.0010367476829714617
+    },
+    {
+      "fold": 2,
+      "train": [
+        "2026-07-18",
+        "2026-08-15"
+      ],
+      "validation": [
+        "2026-08-15",
+        "2026-08-29"
+      ],
+      "test": [
+        "2026-08-29",
+        "2026-09-12"
+      ],
+      "selected": "Momentum24",
+      "training_shortlist": [
+        "RangeReversion",
+        "RsiRecovery",
+        "Momentum24"
+      ],
+      "train_net_return": -0.004220900850337106,
+      "validation_net_return": 0.009526790730953305,
+      "test_net_return": -0.004138218299405416,
+      "test_minus_validation_net_return": -0.013665009030358721
+    },
+    {
+      "fold": 3,
+      "train": [
+        "2026-08-01",
+        "2026-08-29"
+      ],
+      "validation": [
+        "2026-08-29",
+        "2026-09-12"
+      ],
+      "test": [
+        "2026-09-12",
+        "2026-09-26"
+      ],
+      "selected": "Momentum24",
+      "training_shortlist": [
+        "EmaTrend",
+        "Momentum24",
+        "VolatilityExpansion"
+      ],
+      "train_net_return": 0.008343131417715366,
+      "validation_net_return": -0.004138218299405416,
+      "test_net_return": 0.0003429839663071643,
+      "test_minus_validation_net_return": 0.0044812022657125805
+    }
+  ]
+}

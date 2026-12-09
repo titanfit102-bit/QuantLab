@@ -38,4 +38,13 @@ verified all nine registered strategies. [Results](evidence/QL-EXPLORATORY-001.j
 exploratory period, from July 4 through September 30 UTC, with the same virtual capital and 0.4%
 fee per side. The run did not model explicit spread or slippage and provides no paper candidates.
 
-Phases 04 through 10 are pending. See the experiment registry for parameters and failures.
+## Phase 04 retrospective diagnostics verified
+
+[Actions run 48411085882](https://github.com/titanfit102-bit/QuantLab/actions/runs/48411085882)
+ran nine strategy prefix checks, seven chronological windows and three walk-forward folds
+covering 42 disjoint test days. The selected rules returned −0.4829%. Matched-exposure buy-and-hold
+returned +3.0209% and cash 0%. No comparison passed Holm-adjusted significance. The Q3 results
+are retrospective. An untouched confirmatory sample and empirically calibrated execution model
+remain pending. See the [durable evidence](evidence/QL-VALIDATION-001.json).
+
+Phase 05 is in its first verification run. Phases 06 through 10 are pending.
