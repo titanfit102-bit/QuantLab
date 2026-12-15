@@ -12,7 +12,10 @@ class ResearchLoopTests(unittest.TestCase):
             output = Path(temporary) / "handoff"
             report = research_loop.cycle(output)
             self.assertEqual(report, json.loads((output / "agent-handoff.json").read_text()))
-            self.assertEqual(report["paper_candidates"], [])
+            expected_evidence, expected_reports = research_loop.review(research_loop.read(research_loop.LEDGER))
+            self.assertEqual(report["paper_candidates"],
+                             expected_reports.get("QL-CONFIRMATION-001", {}).get("paper_candidates", []))
+            self.assertEqual(report["evidence"], expected_evidence)
             evidence = report["evidence"]["QL-VALIDATION-001"]
             registered = research_loop.read(Path("evidence/QL-VALIDATION-001.json"))
             self.assertTrue(evidence["run_url"].endswith(str(registered["workflow_run"])))

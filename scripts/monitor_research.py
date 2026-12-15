@@ -12,6 +12,8 @@ from urllib.request import Request, urlopen
 from scripts import autonomous_research as autonomy, confirmation_release as confirmation
 from scripts import research_loop, research_schedule
 
+RESEARCH_STEP = "Register, execute and publish one scheduled attempt"
+
 
 def published_state(evidence, reports, revision):
     states = autonomy.load_state()["experiments"]
@@ -103,6 +105,36 @@ def inspect_week(state, now, read_api):
             weekly_runs.add(run["id"])
 
     relevant = {run["id"]: run for run in runs if run["id"] in weekly_runs}
+    research_jobs = []
+    for run_id, run in sorted(relevant.items()):
+        # A GitHub rerun can skip research by design. Inspect the original scheduled attempt.
+        listing = read_api(f"runs/{run_id}/attempts/1/jobs?per_page=100")
+        jobs = listing["jobs"]
+        if listing["total_count"] > len(jobs):
+            raise ValueError("Incomplete scheduled job listing")
+        job = next((item for item in jobs if item["name"] == "research"), None)
+        url = research_loop.run_url(run_id)
+        if job is None:
+            message = ("Job-i research mungon." if run["status"] == "completed"
+                       else "Job-i research ende nuk është regjistruar.")
+            finding(message, run_id)
+        else:
+            url += f"/job/{job['id']}"
+            if job["conclusion"] == "skipped":
+                message = "Job-i research u anashkalua."
+                finding(message, run_id)
+            else:
+                step = next((item for item in job["steps"] if item["name"] == RESEARCH_STEP), None)
+                if step and step.get("started_at") and step["conclusion"] != "skipped":
+                    outcome = step["conclusion"] or step["status"]
+                    message = f"Hapi kërkimor nisi · {outcome}."
+                    if step["conclusion"] != "success":
+                        finding(message, run_id)
+                else:
+                    message = "Job-i research u regjistrua, por nisja e hapit kërkimor nuk u provua."
+                    finding(message, run_id)
+        research_jobs.append({"message": message, "url": url})
+
     pending = {}
     for code, attempts in state["attempts"].items():
         for attempt in attempts:
@@ -131,14 +163,19 @@ def inspect_week(state, now, read_api):
     for code in state["unlinked"]:
         finding(f"{code}: skedari i provës ekziston, por rezultati mungon në ledger.")
     return {"week": monday.isoformat(), "slots": slots, "findings": findings,
-            "runs": sorted(weekly_runs), "status": "attention" if findings else "ok"}
+            "research_jobs": research_jobs, "runs": sorted(weekly_runs),
+            "status": "attention" if findings else "ok"}
 
 
 def weekly_markdown(state, watch):
     lines = [f"# QuantLab · Java UTC nga {watch['week']}", "", f"Gjendja e monitorimit: **{watch['status']}**", ""]
     for slot in watch["slots"]:
-        links = ", ".join(f"[Ekzekutimi]({url})" for url in slot["runs"]) or "Asnjë nisje e gjetur"
+        links = ", ".join(f"[Workflow]({url})" for url in slot["runs"]) or "Asnjë nisje e gjetur"
         lines.append(f"- {slot['label']} — {links}")
+    if watch["research_jobs"]:
+        lines.extend(["", "## Job-et kërkimore", ""])
+        for job in watch["research_jobs"]:
+            lines.append(f"- {job['message']} [Prova]({job['url']})")
     lines.extend(["", "## Rezultatet e publikuara këtë javë", ""])
     results = [result for result in state["results"] if result["run"] in watch["runs"]]
     if results:
@@ -180,7 +217,7 @@ def main():
             watch = inspect_week(state, now, read_actions)
         except (OSError, ValueError, KeyError) as error:
             watch = {"week": (now.date() - timedelta(days=now.weekday())).isoformat(),
-                     "slots": [], "runs": [], "status": "unknown", "findings": [{
+                     "slots": [], "research_jobs": [], "runs": [], "status": "unknown", "findings": [{
                          "message": f"Kontrolli i GitHub nuk u plotësua ({type(error).__name__}).",
                          "url": None,
                      }]}

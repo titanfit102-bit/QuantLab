@@ -160,8 +160,10 @@ matched net returns, decisions, evidence links and the next historical proposal 
 
 The operations workflow defines a read-only watchdog for Thursday at 07:17 UTC. It checks the
 Tuesday and Wednesday launch windows in the Actions history, then compares run conclusions,
-pending journal entries and recovery artifacts. A successful scheduled run that found no work
-is valid. The watchdog never retries or registers an experiment. Its run summary and
+pending journal entries and recovery artifacts. It checks the research job and its cycle step
+in the original workflow attempt separately from the workflow launch. A skipped or missing job
+does not establish that the cycle ran. A successful cycle step that found no work is valid.
+The watchdog never retries or registers an experiment. Its run summary and
 `quantlab-weekly-report` artifact include results tied to runs identified in the current UTC
 week, their benchmarks and evidence, plus launch or recovery findings.
 

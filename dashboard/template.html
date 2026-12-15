@@ -173,6 +173,10 @@ for(const [experiment,attempts] of Object.entries(ops.attempts)){
 if(d.watchdog){
   item(id("cycle-state"),"Watchdog · Java nga "+d.watchdog.week,
        {ok:"Pa gjetje",attention:"Kërkon shqyrtim",unknown:"Kontroll i paplotë"}[d.watchdog.status]);
+  for(const job of d.watchdog.research_jobs){
+    const state=add(id("cycle-state"),"li");add(state,"span",job.message);
+    add(state,"a","Prova").href=job.url;
+  }
   for(const entry of d.watchdog.findings)finding(entry.message,entry.url);
 }else{
   for(const experiment of ops.unlinked)finding(experiment+" · Raporti mungon në ledger");

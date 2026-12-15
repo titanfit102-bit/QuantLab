@@ -23,6 +23,18 @@ TUESDAY = scheduled_run(101, "2026-12-15T06:26:10Z")
 WEDNESDAY = scheduled_run(102, "2026-12-16T06:43:20Z")
 
 
+def jobs_path(run):
+    return f"runs/{run}/attempts/1/jobs?per_page=100"
+
+
+def research_job(run, *, conclusion="success", steps=None):
+    if steps is None:
+        steps = [{"name": monitor.RESEARCH_STEP, "status": "completed", "conclusion": conclusion,
+                  "started_at": "2026-12-15T06:30:00Z"}]
+    return {"total_count": 1, "jobs": [{"name": "research", "id": run + 1000,
+                                        "conclusion": conclusion, "steps": steps}]}
+
+
 class WatchdogTests(unittest.TestCase):
     def setUp(self):
         self.state = {"attempts": {}, "unlinked": [], "results": []}
@@ -36,6 +48,10 @@ class WatchdogTests(unittest.TestCase):
                 self.assertIn("branch=main", path)
                 self.assertIn("2026-12-14", path)
                 return {"total_count": len(runs), "workflow_runs": runs}
+            if path not in lookup:
+                for run in runs:
+                    if path == jobs_path(run["id"]):
+                        return research_job(run["id"])
             return lookup[path]
 
         return monitor.inspect_week(self.state, NOW, api)
@@ -46,6 +62,24 @@ class WatchdogTests(unittest.TestCase):
         self.assertEqual(watch["runs"], [101, 102])
         self.assertEqual(watch["findings"], [])
         self.assertEqual(len(watch["slots"]), 2)
+        self.assertIn("Hapi kërkimor nisi", watch["research_jobs"][0]["message"])
+
+    def test_scheduled_workflow_success_does_not_prove_research_started(self):
+        primary = {**TUESDAY, "run_attempt": 2}
+        for jobs, message in (
+            ({"total_count": 0, "jobs": []}, "research mungon"),
+            (research_job(101, conclusion="skipped"), "research u anashkalua"),
+            (research_job(101, conclusion="failure", steps=[]), "nisja e hapit kërkimor nuk u provua"),
+            (research_job(101, steps=[{"name": monitor.RESEARCH_STEP, "status": "completed",
+                                      "conclusion": "skipped", "started_at": "2026-12-15T06:30:00Z"}]),
+             "nisja e hapit kërkimor nuk u provua"),
+        ):
+            with self.subTest(message=message):
+                watch = self.inspect([primary, WEDNESDAY], {jobs_path(101): jobs})
+                self.assertEqual(watch["status"], "attention")
+                self.assertEqual(watch["slots"][0]["runs"], [research_loop.run_url(101)])
+                self.assertIn(message, watch["research_jobs"][0]["message"])
+                self.assertIn(message, monitor.weekly_markdown(self.state, watch))
 
     def test_missing_and_late_runs_are_reported_separately(self):
         watch = self.inspect([scheduled_run(102, "2026-12-16T09:00:00Z")])
