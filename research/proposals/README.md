@@ -5,6 +5,10 @@ evidence on GitHub. Start from the handoff artifact in the regular health workfl
 proposal by placing a JSON file in this directory through an authorized GitHub commit or reviewed
 pull request. Use a unique filename and public research inputs only.
 
+For future autonomous registrations under methodology v2, submissions are retained for review.
+The runner generates hypotheses from validation and registration history. Earlier registrations
+that used this inbox retain their recorded source and methodology.
+
 ```json
 {
   "schema_version": 1,
@@ -27,7 +31,6 @@ dates, next unused test window, execution assumptions and multiplicity budget. T
 plan and its hash are committed before execution.
 
 The agent is outside the GitHub runner. There is no authenticated callback from the runner
-into ChatGPT and no model API call. If no valid agent proposal has landed on `main`, the
-deterministic generator uses validation outcomes and past experiments to choose a new grid.
+into ChatGPT and no model API call.
 The agent must obtain authorized repository access for direct handoff. A proposal by itself
 never changes the confirmation or authorizes a position.

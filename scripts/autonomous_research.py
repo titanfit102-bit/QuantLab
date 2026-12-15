@@ -118,32 +118,6 @@ def generator(state):
     raise ValueError("Generator exhausted unique bounded grids")
 
 
-def next_proposal(state):
-    seen = state["inbox"]
-    inspected = 0
-    for path in sorted(Path("research/proposals").glob("*.json")):
-        if path.is_symlink() or not path.is_file():
-            continue
-        with path.open("rb") as proposal_stream:
-            raw = proposal_stream.read(4097)
-        digest = kraken.sha256(raw)
-        if digest in seen:
-            continue
-        if inspected >= 20:
-            break
-        inspected += 1
-        try:
-            require(len(raw) <= 4096, "Proposal exceeds size budget")
-            proposal = validate_proposal(json.loads(raw))
-            require(reused_grid(state, proposal) == proposal["grid"], "Experiment parameters already registered")
-        except (ValueError, KeyError, TypeError) as error:
-            seen[digest] = {"status": "rejected", "reason": str(error)[:160]}
-            continue
-        seen[digest] = {"status": "registered"}
-        return proposal, {"kind": "repository_inbox", "path": str(path), "sha256": digest}
-    return generator(state)
-
-
 def load_state():
     return read(STATE) if STATE.exists() else {"schema_version": 1, "experiments": [], "inbox": {}}
 
@@ -234,15 +208,16 @@ def register(state, inputs):
         if index >= engine.MAX_EXPERIMENTS:
             write(STATE, state)
             return None
-        proposal, source = next_proposal(state)
+        proposal, source = generator(state)
         code = f"QL-AUTO-{index+1:03}"
         fingerprint = identity(proposal["family"], proposal["grid"])
+        manifest = read(history.MANIFEST)
         plan = {**proposal, "experiment_id": code, "experiment_fingerprint": fingerprint,
-                "source": source, "dataset_id": read(history.MANIFEST)["dataset_id"],
+                "source": source, "dataset_id": manifest["dataset_id"], "ohlcv_sha256": manifest["ohlcv_sha256"],
                 "train": engine.TRAIN, "validation": engine.VALIDATION,
                 "test": engine.TEST_EDGES[index:index+2],
                 "costs_per_side": engine.costs_per_side(),
-                "inference_budget": 2 * engine.MAX_EXPERIMENTS}
+                "methodology": engine.methodology(), "inference_budget": engine.MULTIPLICITY}
         write(registration_path(code), plan)
         pending = {"experiment_id": code, "family": proposal["family"], "fingerprint": fingerprint,
                    "registration_sha256": hash_file(registration_path(code)), "attempts": []}
@@ -300,11 +275,17 @@ def execute(state, inputs, directory, timeout=None):
                 "Registered parameters differ from journal")
         require(plan["costs_per_side"] == engine.costs_per_side(), "Registered costs differ from research engine")
         manifest = read(history.MANIFEST)
+        budget = 2 * engine.MAX_EXPERIMENTS
+        if "methodology" in plan:
+            require(plan["methodology"] == engine.methodology() and plan["source"]["kind"] == "deterministic"
+                    and plan["ohlcv_sha256"] == manifest["ohlcv_sha256"],
+                    "Registered methodology, source or input hash mismatch")
+            budget = engine.MULTIPLICITY
         index = int(code.rsplit("-", 1)[-1]) - 1
         require(plan["dataset_id"] == manifest["dataset_id"]
                 and list(plan["train"]) == list(engine.TRAIN) and list(plan["validation"]) == list(engine.VALIDATION)
                 and list(plan["test"]) == list(engine.TEST_EDGES[index:index+2])
-                and plan["inference_budget"] == 2 * engine.MAX_EXPERIMENTS, "Exclusive research split mismatch")
+                and plan["inference_budget"] == budget, "Exclusive research split mismatch")
         with execution_deadline(timeout):
             if not (directory / manifest["dataset_id"]).is_dir():
                 history.build(directory)
@@ -340,7 +321,7 @@ def handoff():
                 "experiment_id": pending["experiment_id"], "attempt_count": len(pending["attempts"])}
     if terminal:
         return {"state": "historical_test_budget_exhausted"}
-    proposal, source = next_proposal(state)
+    proposal, source = generator(state)
     return {"state": "preregistration_required", **proposal, "source": source,
             "dataset": str(history.MANIFEST), "confirmation": "research/QL-CONFIRMATION-001.json"}
 

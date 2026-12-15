@@ -69,14 +69,54 @@ period closes, pins the published manifest, then evaluates the existing register
 and criteria. Result and registration hashes enter the same ledger format. Eligibility
 still requires the independent existing user-approval guard before a simulated opening.
 
+## Methodology v2 for future autonomous registrations
+
+The registration pins the normalized OHLCV SHA-256, chronological windows, grid, wallet,
+stake, costs and inference settings before execution. Earlier registrations retain their
+original methodology, including the independent frozen confirmation.
+
+- **Isolation.** Train ranks the registered grid and passes its best three candidates to
+  validation. Both stages receive data ending at their own exclusive cutoff, with earlier
+  candles allowed for indicator warm-up. Validation picks one candidate using the existing
+  cost-adjusted score and deterministic tie-breaking. The test period starts after validation.
+  Its returns, decisions and stress results feed neither parameter selection nor hypothesis
+  generation. The deterministic generator uses prior validation choices and regime summaries,
+  plus the registration history. The public proposal inbox remains available for review.
+  The engine does not execute proposals from it under v2 because their independence from
+  published test results cannot be verified.
+- **Execution and stress.** Decisions use the preceding completed candle and fill at the next
+  modeled open. A missing source hour and the first hour after a gap suppress fills. The
+  presence of a source bar represents an observable opening trade in this model. Hourly
+  OHLCV cannot establish the opening trade's exact time or actual order execution costs.
+  Both scenarios use a 0.4% fee and 5 bps half-spread per side. The base slippage is 5 bps per
+  side. The stress replay uses 20 bps per side on the same test period and fixed parameters.
+  Strategy and Buy & Hold share the same cost components, starting capital and stake.
+- **Reporting.** Each scenario reports maximum hourly marked-to-market drawdown, fraction of
+  evaluated hours with an open position, closed trades per 30 days, and modeled realized fees,
+  spread and slippage in euros. The final window exit and Buy & Hold liquidation use the final
+  opening price. Reported costs exclude hypothetical closing costs for unrealized marks.
+- **Inference.** Compare paired daily excess returns against cash and matched Buy & Hold.
+  In each scenario require at least 56 paired UTC days and 20 closed strategy trades. Constant
+  paired differences and insufficient samples receive descriptive results without p-values.
+  A one-sided circular seven-day block bootstrap uses 2,000 draws and seed 521, with the
+  finite-simulation p-value correction. Bonferroni covers all 36 potential comparisons across
+  nine slots, two cost scenarios and two benchmarks. The historical signal criterion requires
+  positive mean excess and adjusted p-values at most 0.05 in all four comparisons. It excludes
+  the known previously explored window. The minimum sample is an eligibility rule, without
+  any guarantee of adequate power. Confidence intervals are unadjusted and descriptive.
+- **Interpretation and reproduction.** Report values are reproducible with identical
+  normalized inputs, registration, code and Python version. Workflow IDs and commit metadata
+  identify each run. Historical results remain retrospective even when favorable and create
+  no paper candidates. Fixed splits and multiple-testing adjustment reduce selection risk
+  while leaving sensitivity to period choice, dependence and simulated fills.
+
 ## v1.0 operating instructions
 
 The existing ChatGPT QuantLab Research Agent is a separate scheduled task. Its configuration
 and recorded run history did not establish an unattended GitHub read-and-write connection for
 this specific task at release. ChatGPT can use supported GitHub connections when available and
-writes may require approval. Use the existing GitHub inbox to transfer a public proposal after
-authorized review. Without a valid proposal in the inbox, the deterministic generator continues
-on schedule. This release adds no paid integration or new automation.
+writes may require approval. The existing GitHub inbox records public proposals for review.
+Methodology v2 schedules only the deterministic validation-based generator.
 
 The health and handoff job runs on Mondays at 05:41 UTC. The Phase 02 workflow defines Tuesday
 06:26 UTC as the primary research slot and Wednesday 06:43 UTC as the backup. These definitions

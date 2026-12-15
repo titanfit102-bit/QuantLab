@@ -152,15 +152,32 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(len(rows[0]["attempts"]), 2)
         self.assertNotEqual(rows[0]["fingerprint"], rows[1]["fingerprint"])
 
-    def test_duplicate_agent_grid_is_rejected(self):
+    def test_future_registration_ignores_external_hypotheses(self):
         first = autonomy.register(autonomy.load_state(), IDENTITY)
         plan = autonomy.read(autonomy.registration_path(first["experiment_id"]))
         payload = {key: plan[key] for key in ("schema_version", "family", "focus", "grid", "hypothesis")}
-        autonomy.write(Path("research/proposals/duplicate.json"), payload)
-        proposal, source = autonomy.next_proposal(state := autonomy.load_state())
+        payload["hypothesis"] = "A submitted hypothesis inferred from published test results."
+        payload["grid"] = [{"lookback": 12, "threshold_bps": 240}, {"lookback": 24, "threshold_bps": 240}]
+        autonomy.write(Path("research/proposals/submission.json"), payload)
+        proposal, source = autonomy.generator(autonomy.load_state())
         self.assertEqual(source["kind"], "deterministic")
-        self.assertTrue(any(value["status"] == "rejected" for value in state["inbox"].values()))
-        self.assertNotEqual(autonomy.identity(proposal["family"], proposal["grid"]), first["fingerprint"])
+        self.assertNotEqual(proposal["hypothesis"], payload["hypothesis"])
+        self.assertEqual(plan["methodology"], engine.methodology())
+        self.assertEqual(plan["inference_budget"], 36)
+
+    def test_hypothesis_generator_is_invariant_to_test_outcomes(self):
+        state = autonomy.load_state()
+        entry = autonomy.register(state, IDENTITY)
+        entry["status"] = "completed"
+        report_path = autonomy.result_path(entry["experiment_id"])
+        validation = {"validation_regimes": {"bear": {"days": 28, "mean_daily_excess_vs_buy_hold": -0.02}},
+                      "validation_choice": {"parameters": {"lookback": 24, "threshold_bps": 25}},
+                      "family": entry["family"]}
+        autonomy.write(report_path, {**validation, "test_metrics": {"net_return": -1}, "decision": "negative"})
+        first = autonomy.generator(state)
+        autonomy.write(report_path, {**validation, "test_metrics": {"net_return": 99},
+                                     "stress": {"mean_daily_excess": 50}, "decision": "positive"})
+        self.assertEqual(autonomy.generator(state), first)
 
     def test_invalid_archive_cannot_create_a_result(self):
         entry = autonomy.register(autonomy.load_state(), IDENTITY)
@@ -170,6 +187,17 @@ class JournalTests(unittest.TestCase):
         self.assertFalse(autonomy.result_path(entry["experiment_id"]).exists())
         self.assertEqual(autonomy.read(autonomy.LEDGER)["experiments"][entry["experiment_id"]]["failed_workflow_runs"],
                          [IDENTITY["workflow_run"]])
+
+    def test_future_registration_rejects_input_hash_drift_before_fetch(self):
+        state = autonomy.load_state()
+        entry = autonomy.register(state, IDENTITY)
+        manifest = autonomy.read(history.MANIFEST)
+        autonomy.write(history.MANIFEST, {**manifest, "ohlcv_sha256": "0" * 64})
+        with patch.object(history, "build") as build:
+            result = autonomy.execute(state, IDENTITY, Path("missing"))
+        build.assert_not_called()
+        self.assertIn("input hash mismatch", result["error"])
+        self.assertFalse(autonomy.result_path(entry["experiment_id"]).exists())
 
     def test_registered_cost_drift_fails_before_accessing_data(self):
         state = autonomy.load_state()
