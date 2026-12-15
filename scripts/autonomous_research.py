@@ -1,13 +1,17 @@
 """One bounded research attempt with durable preregistration and recoverable evidence."""
 
 import argparse
+from contextlib import contextmanager
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
+from zipfile import BadZipFile
 
-from scripts import kraken_archive as kraken, kraken_history as history, quant_research as engine
+from scripts import kraken_archive as kraken, kraken_history as history, quant_research as engine, research_schedule
 from scripts.verify_baseline import require
 
 STATE = Path("research/autonomy/state.json")
@@ -192,8 +196,17 @@ def reconcile(state, entry):
 
 
 def register(state, inputs):
+    scheduled_slot = inputs.get("scheduled_slot")
+    week = inputs.get("schedule_week")
+    if scheduled_slot and any(
+        attempt.get("scheduled_slot") == scheduled_slot
+        for item in state["experiments"] for attempt in item["attempts"]
+    ):
+        return None
     pending = next((item for item in state["experiments"] if item["status"] in {"running", "retry"}), None)
     if pending and reconcile(state, pending):
+        if week:
+            return None
         pending = None
     if pending and pending["status"] == "running":
         active = pending["attempts"][-1]
@@ -204,8 +217,19 @@ def register(state, inputs):
     if pending and len(pending["attempts"]) >= MAX_ATTEMPTS:
         pending["status"] = "failed"
         update_ledger(pending)
+        if week:
+            write(STATE, state)
+            return None
         pending = None
     if pending is None:
+        if week and any(
+            item.get("registration_week") == week or any(
+                attempt.get("schedule_week") == week and attempt["status"] == "completed"
+                for attempt in item["attempts"]
+            )
+            for item in state["experiments"]
+        ):
+            return None
         index = len(state["experiments"])
         if index >= engine.MAX_EXPERIMENTS:
             write(STATE, state)
@@ -222,6 +246,8 @@ def register(state, inputs):
         write(registration_path(code), plan)
         pending = {"experiment_id": code, "family": proposal["family"], "fingerprint": fingerprint,
                    "registration_sha256": hash_file(registration_path(code)), "attempts": []}
+        if week:
+            pending["registration_week"] = week
         state["experiments"].append(pending)
     pending["status"] = "running"
     pending["attempts"].append({**inputs, "status": "running"})
@@ -230,7 +256,29 @@ def register(state, inputs):
     return pending
 
 
-def execute(state, inputs, directory):
+class ExecutionDeadlineExceeded(RuntimeError):
+    pass
+
+
+@contextmanager
+def execution_deadline(seconds):
+    if seconds is None:
+        yield
+        return
+
+    def expired(signum, frame):
+        raise ExecutionDeadlineExceeded("Research execution deadline exceeded")
+
+    previous = signal.signal(signal.SIGALRM, expired)
+    try:
+        signal.alarm(seconds)
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def execute(state, inputs, directory, timeout=None):
     entry = next((row for row in state["experiments"] if row["status"] == "running"), None)
     if entry is None:
         return {"status": "no_pending_execution"}
@@ -257,10 +305,11 @@ def execute(state, inputs, directory):
                 and list(plan["train"]) == list(engine.TRAIN) and list(plan["validation"]) == list(engine.VALIDATION)
                 and list(plan["test"]) == list(engine.TEST_EDGES[index:index+2])
                 and plan["inference_budget"] == 2 * engine.MAX_EXPERIMENTS, "Exclusive research split mismatch")
-        if not (directory / manifest["dataset_id"]).is_dir():
-            history.build(directory)
-        data = history.pinned(directory, manifest)
-        result = engine.evaluate(plan, engine.Market(data))
+        with execution_deadline(timeout):
+            if not (directory / manifest["dataset_id"]).is_dir():
+                history.build(directory)
+            data = history.pinned(directory, manifest)
+            result = engine.evaluate(plan, engine.Market(data))
         registered_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         report = {"experiment_id": code, "experiment_fingerprint": entry["fingerprint"],
                   "registration_sha256": registration_hash, "registration_commit": registered_commit,
@@ -269,7 +318,7 @@ def execute(state, inputs, directory):
                   "ohlcv_sha256": manifest["ohlcv_sha256"], "family": plan["family"], "hypothesis": plan["hypothesis"],
                   "test": plan["test"], "python": os.sys.version.split()[0], **result}
         write(result_path(code), report)
-    except (OSError, ValueError, KeyError, RuntimeError) as error:
+    except (OSError, ValueError, KeyError, RuntimeError, BadZipFile, EOFError, subprocess.SubprocessError) as error:
         attempt["status"] = "failed"
         attempt["error"] = f"{type(error).__name__}: {error}"[:240]
         entry["status"] = "retry" if len(entry["attempts"]) < MAX_ATTEMPTS else "failed"
@@ -300,12 +349,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("register", "execute", "review"))
     parser.add_argument("--data", type=Path, default=Path("user_data/data/kraken/autonomy"))
+    parser.add_argument("--schedule")
+    parser.add_argument("--created-at", type=datetime.fromisoformat)
+    parser.add_argument("--timeout", type=int, default=480)
     args = parser.parse_args()
     state = load_state()
     if args.stage == "register":
-        output = register(state, provenance())
+        if args.created_at is None or args.created_at.utcoffset() is None:
+            parser.error("register requires a timezone-aware --created-at from GitHub Actions")
+        scheduled = research_schedule.slot(args.schedule, args.created_at, datetime.now(timezone.utc))
+        output = register(state, {**provenance(), **scheduled}) if scheduled else None
     elif args.stage == "execute":
-        output = execute(state, provenance(), args.data)
+        if args.timeout <= 0:
+            parser.error("--timeout must be positive")
+        output = execute(state, provenance(), args.data, args.timeout)
     else:
         output = handoff()
     print(json.dumps(output, indent=2, allow_nan=False))

@@ -78,14 +78,25 @@ writes may require approval. Use the existing GitHub inbox to transfer a public 
 authorized review. Without a valid proposal in the inbox, the deterministic generator continues
 on schedule. This release adds no paid integration or new automation.
 
-GitHub Actions runs the health and handoff job on Mondays at 05:41 UTC and the research job on
-Tuesdays at 06:26 UTC. The bounded research workflow supports a manual run through its existing
-**Run workflow** control. On an eligible run it registers at most one experiment, or takes the
-frozen confirmation path after official data becomes available. Check the committed
-[ledger](research/ledger.json) for provenance and the journal for a pending or failed attempt.
-The scheduled research path has a nine-window historical budget and up to two attempts per
-registration. A workflow triggered by a code push verifies the release without consuming a
-research allocation. A configured calendar schedule is separate from proof of a cron execution.
+The health and handoff job runs on Mondays at 05:41 UTC. The Phase 02 workflow defines Tuesday
+06:26 UTC as the primary research slot and Wednesday 06:43 UTC as the backup. These definitions
+take effect only on the default branch. Each slot accepts jobs created and started within two
+hours of its scheduled time. Pushes and manual dispatches of the bounded research workflow run
+the test suite with read-only permissions. GitHub reruns cannot start scheduled research.
+
+The journal allows one new autonomous registration per UTC week (Monday to Sunday) within
+the nine-window historical budget. If an attempt was interrupted or failed, the next eligible
+slot retries the same registration, up to two attempts total. A failed second attempt stays in
+the journal. The Tuesday workflow still checks for the independently frozen confirmation.
+
+An autonomous execution has eight minutes to fetch, validate and evaluate its data. The runner
+publishes the registration before starting it and records errors in the journal and
+[ledger](research/ledger.json). Publication uses bounded, fast-forward pushes. If publication
+fails, inspect the run log and download the seven-day `quantlab-recovery-<run-id>` patch when
+available. Check it against the current registration, journal and evidence before recovering it
+through repository review. Keep it as evidence if a later commit has already resolved the
+attempt. A hard runner cancellation can prevent artifact upload. The next eligible slot then
+uses the last state published in Git.
 
 For local verification use `python -m unittest discover -s tests -v`. To inspect the current
 handoff without starting a research attempt, use

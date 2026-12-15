@@ -25,3 +25,8 @@ at most once. Built datasets stay in runner scratch, transferred via bounded ran
 Reports persist in Git rather than a paid database. Discovery checks the frozen quarter only
 after its period ends. A single shared concurrency group protects research and confirmation
 from overlapping writes. Git pushes use fast-forward publication and fail on conflicts.
+
+The Phase 02 workflow adds a Wednesday backup slot for the Tuesday autonomous schedule.
+It limits new autonomous registrations to one per UTC week and preserves the two-attempt
+budget. It uses the same standard public runner and 12-minute job limit. Only a failed job
+with a recovery patch can retain that patch for up to seven days.
