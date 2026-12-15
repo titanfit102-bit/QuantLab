@@ -96,6 +96,19 @@ class HistoryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Boundary candle"):
                     engine.Market(rows).simulate("trend", {"lookback": 24, "threshold_bps": 50}, window)
 
+    def test_strategy_and_buy_hold_charge_registered_costs_on_both_sides(self):
+        start = history.timestamp("2024-06-01")
+        rows = [[start + i * history.HOUR_MS, 100, 100, 100, 100, 1] for i in range(768)]
+        market = engine.Market(rows)
+        with patch.object(market, "signals", return_value=(True, False)):
+            strategy, _, buy_hold, _, _ = market.simulate("trend", {}, ("2024-07-02", "2024-07-03"))
+        entry_multiplier = (1 + 0.0005 + 0.0005) * (1 + 0.004)
+        exit_multiplier = (1 - 0.0005 - 0.0005) * (1 - 0.004)
+        expected = 0.1 * (exit_multiplier / entry_multiplier - 1)
+        self.assertEqual(strategy["trades"], 1)
+        self.assertAlmostEqual(strategy["net_return"], expected)
+        self.assertAlmostEqual(buy_hold["net_return"], expected)
+
     def test_known_prior_exploration_is_flagged_on_half_open_dates(self):
         class Market:
             def simulate(self, family, params, dates):
@@ -157,6 +170,48 @@ class JournalTests(unittest.TestCase):
         self.assertFalse(autonomy.result_path(entry["experiment_id"]).exists())
         self.assertEqual(autonomy.read(autonomy.LEDGER)["experiments"][entry["experiment_id"]]["failed_workflow_runs"],
                          [IDENTITY["workflow_run"]])
+
+    def test_registered_cost_drift_fails_before_accessing_data(self):
+        state = autonomy.load_state()
+        entry = autonomy.register(state, IDENTITY)
+        with (patch.object(engine, "FEE", 0.005),
+              patch.object(history, "build") as build):
+            result = autonomy.execute(state, IDENTITY, Path("missing"))
+        build.assert_not_called()
+        self.assertEqual(result["status"], "retry")
+        self.assertIn("Registered costs differ", result["error"])
+        self.assertFalse(autonomy.result_path(entry["experiment_id"]).exists())
+
+    def test_execution_rejects_grid_that_disagrees_with_fingerprint(self):
+        state = autonomy.load_state()
+        entry = autonomy.register(state, IDENTITY)
+        registration = autonomy.registration_path(entry["experiment_id"])
+        plan = autonomy.read(registration)
+        plan["grid"][0]["threshold_bps"] -= 1
+        autonomy.write(registration, plan)
+        entry["registration_sha256"] = autonomy.hash_file(registration)
+        with patch.object(history, "build") as build:
+            result = autonomy.execute(state, IDENTITY, Path("missing"))
+        build.assert_not_called()
+        self.assertEqual(result["status"], "retry")
+        self.assertIn("Registered parameters differ", result["error"])
+
+    def test_recovery_rejects_report_matching_changed_registration(self):
+        state = autonomy.load_state()
+        entry = autonomy.register(state, IDENTITY)
+        code = entry["experiment_id"]
+        registration = autonomy.registration_path(code)
+        registration.write_bytes(registration.read_bytes() + b"\n")
+        autonomy.write(autonomy.result_path(code), {
+            **IDENTITY,
+            "experiment_id": code,
+            "registration_sha256": autonomy.hash_file(registration),
+            "experiment_fingerprint": entry["fingerprint"],
+        })
+        with self.assertRaisesRegex(ValueError, "Saved result differs from registry"):
+            autonomy.reconcile(state, entry)
+        self.assertEqual(entry["status"], "running")
+        self.assertIsNone(autonomy.read(autonomy.LEDGER)["experiments"][code]["result"])
 
 
 class PublicationTests(unittest.TestCase):

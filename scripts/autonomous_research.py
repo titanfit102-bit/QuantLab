@@ -181,7 +181,7 @@ def reconcile(state, entry):
     attempt = entry["attempts"][-1]
     require(all(report[key] == attempt[key] for key in ("commit", "workflow_run", "workflow_attempt"))
             and report["experiment_id"] == code
-            and report["registration_sha256"] == hash_file(registration_path(code))
+            and report["registration_sha256"] == entry["registration_sha256"] == hash_file(registration_path(code))
             and report["experiment_fingerprint"] == entry["fingerprint"],
             "Saved result differs from registry")
     entry["status"] = "completed"
@@ -217,8 +217,7 @@ def register(state, inputs):
                 "source": source, "dataset_id": read(history.MANIFEST)["dataset_id"],
                 "train": engine.TRAIN, "validation": engine.VALIDATION,
                 "test": engine.TEST_EDGES[index:index+2],
-                "costs_per_side": {"fee": engine.FEE, "half_spread": engine.SPREAD_PER_SIDE,
-                                   "slippage": engine.SLIPPAGE_PER_SIDE},
+                "costs_per_side": engine.costs_per_side(),
                 "inference_budget": 2 * engine.MAX_EXPERIMENTS}
         write(registration_path(code), plan)
         pending = {"experiment_id": code, "family": proposal["family"], "fingerprint": fingerprint,
@@ -245,6 +244,13 @@ def execute(state, inputs, directory):
         registration_hash = hash_file(path)
         require(registration_hash == entry["registration_sha256"], "Preregistration changed")
         plan = read(path)
+        proposal = {key: plan[key] for key in ("schema_version", "family", "focus", "grid", "hypothesis")}
+        validated = validate_proposal(proposal)
+        require(plan["experiment_id"] == code and plan["family"] == entry["family"]
+                and plan["grid"] == validated["grid"]
+                and plan["experiment_fingerprint"] == entry["fingerprint"] == identity(plan["family"], plan["grid"]),
+                "Registered parameters differ from journal")
+        require(plan["costs_per_side"] == engine.costs_per_side(), "Registered costs differ from research engine")
         manifest = read(history.MANIFEST)
         index = int(code.rsplit("-", 1)[-1]) - 1
         require(plan["dataset_id"] == manifest["dataset_id"]

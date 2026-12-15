@@ -23,6 +23,10 @@ TEST_EDGES = ("2024-07-01", "2024-10-01", "2025-01-01", "2025-04-01", "2025-07-0
               "2025-10-01", "2026-01-01", "2026-04-01", "2026-07-01", "2026-10-01")
 
 
+def costs_per_side():
+    return {"fee": FEE, "half_spread": SPREAD_PER_SIDE, "slippage": SLIPPAGE_PER_SIDE}
+
+
 def cumulative(values):
     totals = [0.0]
     for value in values:
