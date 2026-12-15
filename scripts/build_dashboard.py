@@ -4,14 +4,18 @@ import argparse
 import json
 from pathlib import Path
 
-from scripts import research_loop
+from scripts import autonomous_research, monitor_research, research_loop
 
 
-def build(output):
+def build(output, *, state=None, watch=None, cycle_status=None):
     ledger, results = research_loop.review(research_loop.read(research_loop.LEDGER))
     datasets = [research_loop.read(Path(f"evidence/kraken-2026Q{quarter}.json")) for quarter in (2, 3)]
     payload = {
         "ledger": {"evidence": ledger},
+        "operations": state if state is not None else monitor_research.published_state(ledger, results, None),
+        "next_proposal": autonomous_research.handoff(),
+        "watchdog": watch,
+        "cycle_status": cycle_status,
         "baseline": results["QL-BASELINE-001"],
         "exploratory": results["QL-EXPLORATORY-001"],
         "validation": results["QL-VALIDATION-001"],

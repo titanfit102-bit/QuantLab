@@ -20,5 +20,8 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(len(data["ai"]["models"]), 5)
         self.assertEqual(data["validation"]["nonoverlapping_test_days"], 42)
         self.assertEqual(data["baseline"]["metrics"]["total_trades"], 5)
+        self.assertEqual(data["operations"]["confirmation"], "pending")
+        self.assertEqual(len(data["operations"]["results"]), 4)
+        self.assertIn("state", data["next_proposal"])
         self.assertNotIn("positions", data)
         self.assertNotIn("source_response", html)

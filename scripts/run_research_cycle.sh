@@ -2,6 +2,13 @@
 set -euo pipefail
 
 export GITHUB_SHA="$(git rev-parse HEAD)"
+record_published_revision() {
+  if [[ -n ${QUANTLAB_PUBLISHED_REVISION:-} ]]; then
+    git rev-parse HEAD > "$QUANTLAB_PUBLISHED_REVISION"
+  fi
+}
+
+record_published_revision
 action="$(python3 -m scripts.research_cycle "$@")"
 if [[ "$action" != none && "$action" != historical && "$action" != confirmation ]]; then
   echo "Unexpected research cycle action: $action" >&2
@@ -9,6 +16,7 @@ if [[ "$action" != none && "$action" != historical && "$action" != confirmation 
 fi
 
 bash scripts/publish_research_state.sh "Record $action cycle registration or recovery $GITHUB_RUN_ID"
+record_published_revision
 rm -f -- "$QUANTLAB_RECOVERY_PATCH"
 
 status=0
@@ -26,5 +34,6 @@ case "$action" in
     ;;
 esac
 bash scripts/publish_research_state.sh "Record $action cycle outcome $GITHUB_RUN_ID"
+record_published_revision
 rm -f -- "$QUANTLAB_RECOVERY_PATCH"
 exit "$status"

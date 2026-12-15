@@ -30,3 +30,8 @@ The Phase 02 workflow adds a Wednesday backup slot for the Tuesday autonomous sc
 It limits new autonomous registrations to one per UTC week and preserves the two-attempt
 budget. It uses the same standard public runner and 12-minute job limit. Only a failed job
 with a recovery patch can retain that patch for up to seven days.
+
+Phase 04 uses the same standard public runners and the existing GitHub Actions artifact and
+notification facilities. It adds a read-only Thursday watchdog with a five-minute limit.
+Small dashboard and weekly report bundles expire after seven days. No paid notification
+integration is configured.

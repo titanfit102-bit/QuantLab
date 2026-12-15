@@ -149,6 +149,38 @@ distinguished from an attempt that stopped before producing a result. An unavail
 or artifact lookup blocks retries until the check can complete. A successful prior run with a
 still-pending journal also requires review before retrying.
 
+## Monitoring and weekly review
+
+The scheduled research workflow and the dedicated confirmation workflow each render and retain
+`quantlab-cycle-dashboard` after their own cycle. The bundle contains `index.html` and
+`summary.md`. It uses the last commit acknowledged by Git publication. When an outcome push
+fails, the dashboard shows the failed step alongside the last published state. Inspect the
+separate recovery patch for the unpublished work. Use the HTML to see journal attempts,
+matched net returns, decisions, evidence links and the next historical proposal or registration.
+
+The operations workflow defines a read-only watchdog for Thursday at 07:17 UTC. It checks the
+Tuesday and Wednesday launch windows in the Actions history, then compares run conclusions,
+pending journal entries and recovery artifacts. A successful scheduled run that found no work
+is valid. The watchdog never retries or registers an experiment. Its run summary and
+`quantlab-weekly-report` artifact include results tied to runs identified in the current UTC
+week, their benchmarks and evidence, plus launch or recovery findings.
+
+The watchdog makes an actionable finding or an unavailable API check visible as a failed
+GitHub Actions check with a run summary. Users can receive GitHub's built-in workflow
+notifications according to their GitHub notification settings and repository access. Delivery
+to an individual account has not been verified. GitHub schedules can be delayed or disabled.
+If the Thursday run itself never starts, it cannot signal its own absence. No unattended ChatGPT
+delivery has been verified.
+
+For an alert, open the linked run and check the published ledger and attempt status before
+considering any retry. A missing slot calls for checking Actions scheduling and permissions.
+An interrupted run with a listed patch calls for the recovery review described above. An open
+journal with no patch means that recovery material could not be established. Check the run log
+and snapshot before treating the work as lost. An unavailable API leaves monitoring incomplete
+and calls for checking Actions access before interpreting any missing launch. The dashboard,
+weekly report and recovery artifacts are retained for seven days. The Git evidence and ledger
+remain the durable research record.
+
 For local verification use `python -m unittest discover -s tests -v`. To inspect the current
 handoff without starting a research attempt, use
 `python -m scripts.research_loop --workspace PATH` with a fresh output directory.

@@ -16,14 +16,17 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        id: checkout
         with:
           persist-credentials: false
           ref: main
       - run: python3 -m unittest discover -s tests -v
       - name: Evaluate the frozen holdout when registered
+        id: cycle
         env:
           QUANTLAB_PUBLISH_TOKEN: ${{ github.token }}
           QUANTLAB_RECOVERY_PATCH: ${{ runner.temp }}/quantlab-unpublished.patch
+          QUANTLAB_PUBLISHED_REVISION: ${{ runner.temp }}/quantlab-published-revision
         run: bash scripts/run_research_cycle.sh --confirmation-only
       - name: Retain unpublished state for recovery
         if: always()
@@ -32,4 +35,18 @@ jobs:
           name: quantlab-recovery-${{ github.run_id }}
           path: ${{ runner.temp }}/quantlab-unpublished.patch
           if-no-files-found: ignore
+          retention-days: 7
+      - name: Render the last published confirmation state
+        if: always() && steps.cycle.outcome != 'skipped' && steps.checkout.outcome == 'success'
+        env:
+          QUANTLAB_PUBLISHED_REVISION: ${{ runner.temp }}/quantlab-published-revision
+          QUANTLAB_CYCLE_STATUS: ${{ steps.cycle.outcome }}
+        run: bash scripts/report_published_cycle.sh "$QUANTLAB_CYCLE_STATUS"
+      - name: Retain the cycle dashboard
+        if: always() && steps.cycle.outcome != 'skipped' && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: quantlab-cycle-dashboard
+          path: ${{ runner.temp }}/quantlab-cycle-report/
+          if-no-files-found: error
           retention-days: 7

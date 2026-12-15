@@ -68,13 +68,27 @@ footer{color:var(--muted);border-top:1px solid var(--border);padding:24px 0;font
 <body>
 <header><div class="shell">
 <a class="brand" href="#overview">Quant<b>Lab</b></a>
-<nav aria-label="Navigimi"><a href="#research">Strategjitë</a><a href="#models">Modelet AI</a><a href="#paper">Simulimi</a><a href="#history">Historiku</a></nav>
+<nav aria-label="Navigimi"><a href="#operations">Monitorimi</a><a href="#research">Strategjitë</a><a href="#models">Modelet AI</a><a href="#paper">Simulimi</a><a href="#history">Historiku</a></nav>
 <a class="repo" href="https://github.com/titanfit102-bit/QuantLab">GitHub</a>
 </div></header>
 <main class="shell" id="overview">
 <h1>Laboratori kërkimor</h1>
 <p class="subtitle">Eksperimente BTC/EUR, të dhëna historike Kraken dhe rezultate të verifikuara në GitHub.</p>
 <dl class="cards" id="headline"></dl>
+
+<section class="section" id="operations">
+<h2>Monitorimi i cikleve kërkimore</h2>
+<div class="columns">
+<div class="panel"><h3>Gjendja dhe hapi i ardhshëm</h3><ul class="key-values" id="cycle-state"></ul><p class="context" id="hypothesis"></p></div>
+<div class="panel"><h3>Dështimet dhe rikuperimi</h3><ul id="cycle-findings"></ul></div>
+</div>
+<div class="panel" style="margin-top:14px">
+<h3>Rezultatet neto të publikuara</h3><p class="context" id="bundle-revision"></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Eksperimenti</th><th>Skenari</th><th class="num">Strategjia</th><th class="num">Buy &amp; Hold</th><th class="num">Cash</th><th>Vendimi</th><th>Provat</th></tr></thead>
+<tbody id="cycle-results"></tbody>
+</table></div></div>
+</section>
 
 <section class="section" id="research">
 <h2>Strategjitë klasike</h2>
@@ -124,6 +138,55 @@ function item(host,label,value){
 function row(host,values){
   const tr=add(host,"tr");
   for(const [index,value] of values.entries())add(tr,"td",value,index>0&&index<4?"num":"");
+}
+const statusNames={success:"Kaloi",failure:"Dështoi",cancelled:"U anulua",skipped:"U anashkalua",
+  completed:"Përfunduar",running:"Në zhvillim sipas ditarit",retry:"Në pritje të riprovimit",
+  failed:"Dështuar",interrupted:"Ndërprerë",verified_report:"Raport i publikuar",pending:"Në pritje",
+  historical_signal_only:"Sinjal retrospektiv",insufficient_or_negative:"I pamjaftueshëm ose negativ",
+  confirmation_qualified:"Plotësoi kriteret",confirmation_not_qualified:"Nuk plotësoi kriteret"};
+const label=status=>statusNames[status]||status;
+const ops=d.operations;
+item(id("cycle-state"),"Konfirmimi i ngrirë",label(ops.confirmation));
+if(d.cycle_status)item(id("cycle-state"),"Ekzekutimi i këtij paneli",label(d.cycle_status));
+for(const [experiment,attempts] of Object.entries(ops.attempts)){
+  if(attempts.length)item(id("cycle-state"),experiment,label(attempts.at(-1).status));
+}
+const proposal=d.next_proposal;
+if(proposal.experiment_id)item(id("cycle-state"),"Regjistrimi historik në radhë",proposal.experiment_id);
+else if(proposal.family)item(id("cycle-state"),"Hipoteza historike e propozuar",proposal.family);
+else item(id("cycle-state"),"Hapi historik","Buxheti i provave u shterua");
+id("hypothesis").textContent=proposal.hypothesis||"";
+const findings=id("cycle-findings");
+function finding(message,url){
+  const li=add(findings,"li",message);
+  if(url){const link=add(li,"a"," · Prova");link.href=url;}
+}
+for(const [experiment,attempts] of Object.entries(ops.attempts)){
+  for(const attempt of attempts){
+    if(attempt.status==="failed"||attempt.status==="interrupted"){
+      const url=Number.isInteger(attempt.workflow_run)&&attempt.workflow_run>0?
+        "https://github.com/titanfit102-bit/QuantLab/actions/runs/"+attempt.workflow_run:undefined;
+      finding(experiment+" · "+label(attempt.status),url);
+    }
+  }
+}
+if(d.watchdog){
+  item(id("cycle-state"),"Watchdog · Java nga "+d.watchdog.week,
+       {ok:"Pa gjetje",attention:"Kërkon shqyrtim",unknown:"Kontroll i paplotë"}[d.watchdog.status]);
+  for(const entry of d.watchdog.findings)finding(entry.message,entry.url);
+}else{
+  for(const experiment of ops.unlinked)finding(experiment+" · Raporti mungon në ledger");
+}
+if(!findings.children.length)finding("Asnjë dështim ose rikuperim i gjetur në këtë snapshot.");
+if(ops.revision)id("bundle-revision").textContent="Commit-i i snapshot-it · "+ops.revision.slice(0,12);
+for(const result of ops.results){
+  const tr=add(id("cycle-results"),"tr");
+  add(tr,"td",result.experiment);add(tr,"td",result.scenario);
+  for(const value of [result.strategy,result.buy_hold,result.cash])add(tr,"td",signed(value),"num");
+  add(tr,"td",label(result.decision));
+  const cell=add(tr,"td");
+  add(cell,"a","Ekzekutimi").href=result.run_url;
+  if(result.report_url)add(cell,"a"," · Raporti").href=result.report_url;
 }
 const v=d.validation;
 const returns=v.fixed_rule_and_benchmark_test_returns;
