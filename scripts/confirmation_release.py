@@ -29,7 +29,7 @@ def availability(plan, today):
     return "available"
 
 
-def register():
+def register(identity=None):
     require(autonomy.hash_file(confirmatory.REGISTRATION) == FROZEN_HASH, "Frozen registration was modified")
     if RESULT.exists():
         registered = autonomy.read(autonomy.LEDGER)["experiments"][EXPERIMENT]["result"]
@@ -39,13 +39,15 @@ def register():
     if readiness != "available":
         return readiness
     state = autonomy.read(STATE) if STATE.exists() else {"attempts": []}
-    identity = autonomy.provenance()
+    if identity is None:
+        identity = autonomy.provenance()
     if state["attempts"] and state["attempts"][-1]["owner"] == identity["owner"]:
         return "ready" if state["attempts"][-1]["status"] == "running" else "attempt_already_used"
-    if len(state["attempts"]) >= autonomy.MAX_ATTEMPTS:
-        return "retry_budget_exhausted"
     if state["attempts"] and state["attempts"][-1]["status"] == "running":
         state["attempts"][-1]["status"] = "interrupted"
+    if len(state["attempts"]) >= autonomy.MAX_ATTEMPTS:
+        autonomy.write(STATE, state)
+        return "retry_budget_exhausted"
     state["attempts"].append({**identity, "status": "running"})
     autonomy.write(STATE, state)
     return "ready"
@@ -56,9 +58,7 @@ def execute(workspace):
     identity = autonomy.provenance()
     require(identity["workflow_run"] is not None, "Durable confirmation requires a GitHub Actions run")
     if RESULT.exists():
-        report = autonomy.read(RESULT)
-        require(report["registration_sha256"] == FROZEN_HASH and type(report["workflow_run"]) is int,
-                "Stored confirmation has invalid provenance")
+        return reconcile()
     else:
         state = autonomy.read(STATE)
         attempt = state["attempts"][-1]
@@ -86,8 +86,20 @@ def execute(workspace):
             attempt["error"] = f"{type(error).__name__}: {error}"[:240]
             autonomy.write(STATE, state)
             raise
+    return reconcile()
+
+
+def reconcile(recovery_week=None):
+    require(autonomy.hash_file(confirmatory.REGISTRATION) == FROZEN_HASH, "Frozen registration was modified")
+    report = autonomy.read(RESULT)
     state = autonomy.read(STATE)
+    attempt = state["attempts"][-1]
+    require(report["experiment_id"] == EXPERIMENT and report["registration_sha256"] == FROZEN_HASH
+            and all(report[key] == attempt[key] for key in ("commit", "workflow_run", "workflow_attempt"))
+            and type(report["workflow_run"]) is int, "Stored confirmation has invalid provenance")
     state["attempts"][-1]["status"] = "completed"
+    if recovery_week:
+        attempt["recovery_week"] = recovery_week
     if report["workflow_run"] is not None:
         ledger = autonomy.read(autonomy.LEDGER)
         entry = ledger["experiments"][EXPERIMENT]

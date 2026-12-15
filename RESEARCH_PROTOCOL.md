@@ -84,19 +84,30 @@ take effect only on the default branch. Each slot accepts jobs created and start
 hours of its scheduled time. Pushes and manual dispatches of the bounded research workflow run
 the test suite with read-only permissions. GitHub reruns cannot start scheduled research.
 
-The journal allows one new autonomous registration per UTC week (Monday to Sunday) within
-the nine-window historical budget. If an attempt was interrupted or failed, the next eligible
-slot retries the same registration, up to two attempts total. A failed second attempt stays in
-the journal. The Tuesday workflow still checks for the independently frozen confirmation.
+The historical and frozen confirmation journals share the same UTC week (Monday to Sunday).
+Either lane can use the weekly cycle. Wednesday may start it when Tuesday missed it, or resume
+the same pending registration, up to two attempts total. It skips new work once either lane has
+finished for the week. The dedicated manual confirmation workflow uses the same weekly check.
+For older entries without a week, the coordinator reads the original GitHub Actions attempt
+timestamp. If GitHub cannot supply it, the cycle stops before allocating work.
 
 An autonomous execution has eight minutes to fetch, validate and evaluate its data. The runner
 publishes the registration before starting it and records errors in the journal and
 [ledger](research/ledger.json). Publication uses bounded, fast-forward pushes. If publication
-fails, inspect the run log and download the seven-day `quantlab-recovery-<run-id>` patch when
-available. Check it against the current registration, journal and evidence before recovering it
-through repository review. Keep it as evidence if a later commit has already resolved the
-attempt. A hard runner cancellation can prevent artifact upload. The next eligible slot then
-uses the last state published in Git.
+fails, the next slot first checks Git for a committed result, then checks the interrupted run
+and its recovery artifacts before retrying. When a recovery artifact exists, the coordinator
+stops for review, including when GitHub still lists the artifact after expiry. Download
+`quantlab-recovery-<run-id>` within seven days and check it against the registration, journal
+and evidence before recovering it through repository review. Keep it as evidence if a later
+commit has already resolved the attempt.
+
+A hard runner cancellation can prevent patch creation or artifact upload. GitHub may also
+remove expired artifacts from its listings. When the prior run is terminal, Git has no result
+and a successful artifact lookup finds no patch, the next eligible slot can retry from the
+last published registration. Work left only on the lost runner cannot be recovered or
+distinguished from an attempt that stopped before producing a result. An unavailable status
+or artifact lookup blocks retries until the check can complete. A successful prior run with a
+still-pending journal also requires review before retrying.
 
 For local verification use `python -m unittest discover -s tests -v`. To inspect the current
 handoff without starting a research attempt, use

@@ -9,6 +9,9 @@ on:
       - 'scripts/kraken_history.py'
       - 'scripts/confirmation_release.py'
       - 'scripts/research_schedule.py'
+      - 'scripts/research_cycle.py'
+      - 'scripts/run_research_cycle.sh'
+      - '.github/workflows/confirmation.yml'
       - 'scripts/publish_research_state.sh'
       - 'tests/**'
   schedule:
@@ -50,53 +53,9 @@ jobs:
           QUANTLAB_PUBLISH_TOKEN: ${{ github.token }}
           QUANTLAB_SCHEDULE: ${{ github.event.schedule }}
           QUANTLAB_RECOVERY_PATCH: ${{ runner.temp }}/quantlab-unpublished.patch
-        run: |
-          set -euo pipefail
-          created_at="$(
-            curl --fail --silent --show-error --max-time 15 \
-              -H "Authorization: Bearer $QUANTLAB_PUBLISH_TOKEN" \
-              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" |
-            python3 -c 'import json,sys; print(json.load(sys.stdin)["created_at"])'
-          )"
-          eligible="$(env -u QUANTLAB_PUBLISH_TOKEN python3 - "$QUANTLAB_SCHEDULE" "$created_at" <<'PY'
-          from datetime import datetime, timezone
-          import sys
-          from scripts.research_schedule import slot
-
-          print("yes" if slot(sys.argv[1], datetime.fromisoformat(sys.argv[2]),
-                              datetime.now(timezone.utc)) else "no")
-          PY
-          )"
-          if [[ "$eligible" != yes ]]; then
-            echo "Outside the scheduled UTC window."
-            exit 0
-          fi
-          export GITHUB_SHA="$(git rev-parse HEAD)"
-          if [[ "$QUANTLAB_SCHEDULE" == '26 6 * * 2' ]]; then
-            confirmation="$(env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.confirmation_release register --workspace "$RUNNER_TEMP/ql-confirmation")"
-            if [[ "$confirmation" == ready ]]; then
-              bash scripts/publish_research_state.sh "Record frozen confirmation attempt $GITHUB_RUN_ID"
-              status=0
-              env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.confirmation_release execute --workspace "$RUNNER_TEMP/ql-confirmation" || status=$?
-              bash scripts/publish_research_state.sh "Record frozen confirmation outcome $GITHUB_RUN_ID"
-              exit "$status"
-            fi
-            echo "Frozen confirmation: $confirmation"
-          fi
-          registration="$(env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.autonomous_research register --schedule "$QUANTLAB_SCHEDULE" --created-at "$created_at")"
-          if [[ "$registration" == null ]]; then
-            bash scripts/publish_research_state.sh "Record research recovery $GITHUB_RUN_ID"
-            echo "No scheduled experiment needs execution."
-            exit 0
-          fi
-          experiment="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["experiment_id"])' <<< "$registration")"
-          bash scripts/publish_research_state.sh "Register $experiment attempt $GITHUB_RUN_ID"
-          status=0
-          env -u QUANTLAB_PUBLISH_TOKEN python3 -m scripts.autonomous_research execute --data "$RUNNER_TEMP/ql-history" || status=$?
-          bash scripts/publish_research_state.sh "Record $experiment outcome $GITHUB_RUN_ID"
-          exit "$status"
+        run: bash scripts/run_research_cycle.sh --schedule "$QUANTLAB_SCHEDULE"
       - name: Retain unpublished state for recovery
-        if: failure() && hashFiles('research/ledger.json') != ''
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: quantlab-recovery-${{ github.run_id }}
