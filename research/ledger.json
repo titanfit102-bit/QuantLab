@@ -50,6 +50,11 @@
       "registration": "research/autonomy/QL-AUTO-003.json",
       "result": "evidence/QL-AUTO-003.json",
       "failed_workflow_runs": []
+    },
+    "QL-AUTO-004": {
+      "registration": "research/autonomy/QL-AUTO-004.json",
+      "result": null,
+      "failed_workflow_runs": []
     }
   }
 }

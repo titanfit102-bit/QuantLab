@@ -48,7 +48,27 @@
         }
       ],
       "status": "completed"
+    },
+    {
+      "experiment_id": "QL-AUTO-004",
+      "family": "breakout",
+      "fingerprint": "54f76f814d7ba70a3716bc121eeb1532a8fdfb0416c9d7cfce61848b0d266311",
+      "registration_sha256": "b5fab5d708c7a144b4b6b553b4e53692d7e840646fa722ed81a87b2fbc66f6ae",
+      "attempts": [
+        {
+          "commit": "51ee0c9db09a2c0cb70d527ad4a4313326e55c88",
+          "workflow_run": 49548016342,
+          "workflow_attempt": 1,
+          "owner": "49548016342-1",
+          "status": "running"
+        }
+      ],
+      "status": "running"
     }
   ],
-  "inbox": {}
+  "inbox": {
+    "1181c13f3b0f9dbc690098258e080185f1a36b29b40d6a1498b91e328a75068b": {
+      "status": "registered"
+    }
+  }
 }

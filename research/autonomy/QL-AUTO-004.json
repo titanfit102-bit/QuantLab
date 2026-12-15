@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "family": "breakout",
+  "focus": "bull",
+  "hypothesis": "Test whether 3\u20137 day range breakouts with 1\u20131.5% confirmation can outperform cash and equal-capital Buy and Hold after registered costs. Longer ranges and wider entry buffers may reduce false breakouts; bull-regime attribution is descriptive, not an entry filter.",
+  "grid": [
+    {
+      "lookback": 72,
+      "threshold_bps": 100
+    },
+    {
+      "lookback": 72,
+      "threshold_bps": 150
+    },
+    {
+      "lookback": 120,
+      "threshold_bps": 100
+    },
+    {
+      "lookback": 120,
+      "threshold_bps": 150
+    },
+    {
+      "lookback": 168,
+      "threshold_bps": 100
+    },
+    {
+      "lookback": 168,
+      "threshold_bps": 150
+    }
+  ],
+  "experiment_id": "QL-AUTO-004",
+  "experiment_fingerprint": "54f76f814d7ba70a3716bc121eeb1532a8fdfb0416c9d7cfce61848b0d266311",
+  "source": {
+    "kind": "repository_inbox",
+    "path": "research/proposals/agent-2026-12-09-breakout-001.json",
+    "sha256": "1181c13f3b0f9dbc690098258e080185f1a36b29b40d6a1498b91e328a75068b"
+  },
+  "dataset_id": "b348e35ac861437411e0206720cc4146cf1e6f0a9f7b719eeb09df85b2ecde61",
+  "train": [
+    "2021-08-01",
+    "2023-01-01"
+  ],
+  "validation": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "test": [
+    "2025-04-01",
+    "2025-07-01"
+  ],
+  "costs_per_side": {
+    "fee": 0.004,
+    "half_spread": 0.0005,
+    "slippage": 0.0005
+  },
+  "inference_budget": 18
+}
